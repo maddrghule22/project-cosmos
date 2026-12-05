@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.env
+*.log
+data/raw/
+data/processed/
+results/
+mlruns/
+.DS_Store
+Thumbs.db

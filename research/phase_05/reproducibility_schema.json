@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PROJECT COSMOS Experiment Reproducibility Manifest",
+  "type": "object",
+  "required": [
+    "experiment_id",
+    "track",
+    "benchmark_id",
+    "ground_truth_equation",
+    "dataset_config",
+    "random_seed",
+    "domains",
+    "imperfections",
+    "algorithm",
+    "hyperparameters",
+    "discovered_equation",
+    "metrics",
+    "resources"
+  ],
+  "properties": {
+    "experiment_id": { "type": "string" },
+    "track": { "type": "string", "enum": ["algebraic", "ode"] },
+    "benchmark_id": { "type": "string" },
+    "ground_truth_equation": { "type": "string" },
+    "dataset_config": {
+      "type": "object",
+      "required": ["n_samples", "sampling_density", "n_dummy_vars"]
+    },
+    "random_seed": { "type": "integer", "minimum": 0 },
+    "domains": {
+      "type": "object",
+      "required": ["train_domain", "in_domain_test", "ood_extrapolation_domain"]
+    },
+    "imperfections": {
+      "type": "object",
+      "required": ["noise_level_pct", "missing_rate_pct", "missingness_mechanism"]
+    },
+    "algorithm": {
+      "type": "object",
+      "required": ["name", "version", "selection_criterion"]
+    },
+    "hyperparameters": { "type": "object" },
+    "discovered_equation": { "type": "string" },
+    "metrics": {
+      "type": "object",
+      "required": ["in_domain", "ood_extrapolation", "structural", "stability", "constraints"]
+    },
+    "resources": {
+      "type": "object",
+      "required": ["runtime_seconds", "device", "peak_memory_mb"]
+    }
+  }
+}

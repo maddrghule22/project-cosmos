@@ -1,0 +1,23 @@
+{
+  "linear_algebra.ipynb": [
+    "Exercise 01 \u2014 Least Squares Recovery (True: intercept=7.0, slope=4.0)\nNormal Eqns : intercept=7.0644, slope=3.9420\nSVD lstsq   : intercept=7.0644, slope=3.9420\nDesign matrix rank: 2, Singular values: [41.486  3.549]\nFit RMSE on noisy data: 0.9084",
+    "Condition number on narrow domain [0, 0.2]: 5.89e+02\nCondition number on wide domain   [0, 5.0]: 2.01e+02"
+  ],
+  "calculus.ipynb": [
+    "Exercise 02 \u2014 Symbolic Mathematics (SymPy)\nd/dx (x**3 + 2*x**2 + 5*x + 1) = 3*x**2 + 4*x + 5\nint  (3*x**2 + 4*x + 5) dx = x**3 + 2*x**2 + 5*x + C\nsimplify((x+1)^2 - x^2) = 2*x + 1\nAre (x+1)^2 and x^2+2x+1 equivalent? True",
+    "Exercise 03 \u2014 Numerical Differentiation\nClean finite-diff RMSE     : 0.00203\nNoisy finite-diff RMSE     : 1.94399\nNoisy Savitzky-Golay RMSE  : 0.39604"
+  ],
+  "differential_equations.ipynb": [
+    "Exercise 04 \u2014 Harmonic Oscillator Simulation (d2x/dt2 = -4x)\nMax numerical error vs cos(2t): 6.32e-09",
+    "RC Circuit max integration error: 2.29e-03"
+  ],
+  "optimization.ipynb": [
+    "Exercise 05 \u2014 Sparse Regression (True: 2.5*x^2 - 1.5*sin(x))\nFeature   | True   | Lasso   | Ridge\n1         |   0.00 |  -0.000 |  -0.394\nx         |   0.00 |  -0.350 |  -0.155\nx^2       |   2.50 |   2.493 |   2.614\nx^3       |   0.00 |   0.027 |   0.016\nsin(x)    |  -1.50 |  -0.762 |  -1.256\ncos(x)    |   0.00 |  -0.000 |   0.422"
+  ],
+  "probability_statistics.ipynb": [
+    "Bootstrap 95% Confidence Intervals (200 resamples):\n  1              : mean= 0.888, 95% CI=[-0.051,  2.013], includes_0=True\n  x              : mean= 0.379, 95% CI=[-1.697,  2.453], includes_0=True\n  x^2 (true=3)   : mean= 3.501, 95% CI=[ 2.559,  4.354], includes_0=False\n  x^3 (irrel=0)  : mean=-0.039, 95% CI=[-0.157,  0.095], includes_0=True\nTrue Quadratic (1, x, x^2)       -> RSS= 99.44, AIC= 36.31, BIC= 42.59\nOverfit Cubic (1, x, x^2, x^3)   -> RSS= 98.88, AIC= 37.97, BIC= 46.35"
+  ],
+  "dimensional_analysis.ipynb": [
+    "Newton 2nd Law: F = m*a        | LHS=[ 1  1 -2] RHS=[ 1  1 -2] | Consistent=True\nInvalid Law:    F = m*v        | LHS=[ 1  1 -2] RHS=[ 1  1 -1] | Consistent=False\nGravitation:    F = G*m1*m2/r^2 | LHS=[ 1  1 -2] RHS=[ 1  1 -2] | Consistent=True\n\nIdentifiability Demo (y=2x+5x^3 approximated by y=2x):\n  In-domain  [-0.1, 0.1] RMSE : 0.00203\n  Out-of-dom [ 1.0, 3.0] RMSE : 63.54514"
+  ]
+}

@@ -1,0 +1,17 @@
+numpy
+scipy
+sympy
+pandas
+matplotlib
+seaborn
+scikit-learn
+pysindy
+pysr
+jupyterlab
+ipykernel
+tqdm
+pyyaml
+joblib
+pytest
+ruff
+optuna
