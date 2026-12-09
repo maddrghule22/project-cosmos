@@ -71,76 +71,87 @@ def identify_scientific_law(
 
     # Algebraic & Physical laws
     try:
-        syms = {v: sp.Symbol(v) for v in variables}
+        syms: dict[str, object] = {v: sp.Symbol(v) for v in variables}
+        syms["square"] = lambda x: x**2
+        syms["cube"] = lambda x: x**3
         expr = sp.simplify(sp.sympify(expression, locals=syms))
     except Exception:
         expr = None
 
+    evset = {s.name.lower() for s in expr.free_symbols} if expr is not None and expr.free_symbols else vset
+    expr_str = str(expr) if expr is not None else expression
+    denom_vars_lower: set[str] = set()
+    if expr is not None:
+        _, denom_expr = sp.fraction(expr)
+        denom_vars_lower = {s.name.lower() for s in denom_expr.free_symbols}
+
     # Named physical laws by variable signature + structure
-    if _has_vars(vset, {"m", "a"}) and (tlow in ("f", "force", "y")):
+    if _has_vars(evset, {"m", "a"}) and (tlow in ("f", "force", "y")):
         return {
             "law_name": "Newton's Second Law of Motion (Force Law)",
             "law_family": "Classical Mechanics",
             "canonical_form": "F = m * a",
             "description": "Net force equals mass times acceleration.",
         }
-    if _has_vars(vset, {"m", "v"}) and ("v**2" in str(expr) or "square(v)" in expression):
+    if _has_vars(evset, {"m", "v"}) and ("v**2" in expr_str or "square(v)" in expression):
         return {
             "law_name": "Kinetic Energy Law",
             "law_family": "Classical Mechanics",
             "canonical_form": "K = 0.5 * m * v^2",
             "description": "Translational kinetic energy proportional to mass and squared speed.",
         }
-    if _has_vars(vset, {"m1", "m2", "r"}) and ("r**2" in str(expr) or "/r**" in str(expr).replace(" ", "")):
+    if _has_vars(evset, {"m1", "m2", "r"}) and (
+        "r" in denom_vars_lower or "r**" in expr_str or "/r" in expr_str.replace(" ", "") or "square(r)" in expression.lower()
+    ):
         return {
             "law_name": "Newton's Law of Universal Gravitation",
             "law_family": "Gravitation",
             "canonical_form": "F = G * m1 * m2 / r^2",
             "description": "Inverse-square gravitational attraction between two masses.",
         }
-    if _has_vars(vset, {"q1", "q2", "r"}):
+    if _has_vars(evset, {"q1", "q2", "r"}):
         return {
             "law_name": "Coulomb's Electrostatic Force Law",
             "law_family": "Electromagnetism",
             "canonical_form": "F = k * q1 * q2 / r^2",
             "description": "Inverse-square electrostatic force between two charges.",
         }
-    if _has_vars(vset, {"n", "t", "v"}):
+    if _has_vars(evset, {"n", "t", "v"}):
         return {
             "law_name": "Ideal Gas Law",
             "law_family": "Thermodynamics",
             "canonical_form": "P = n * R * T / V",
             "description": "Pressure proportional to moles and temperature, inversely proportional to volume.",
         }
-    if _has_vars(vset, {"i", "r"}) and len(vset) == 2:
+    if _has_vars(evset, {"i", "r"}) and len(evset) == 2:
         return {
             "law_name": "Ohm's Law",
             "law_family": "Electromagnetism / Circuits",
             "canonical_form": "V = I * R",
             "description": "Voltage proportional to current and electrical resistance.",
         }
-    if _has_vars(vset, {"l", "g"}) and "sqrt" in expression.lower():
+    if _has_vars(evset, {"l", "g"}) and "sqrt" in expression.lower():
         return {
             "law_name": "Simple Pendulum Period Law",
             "law_family": "Classical Mechanics",
             "canonical_form": "T = 2 * pi * sqrt(L / g)",
             "description": "Oscillation period proportional to square root of length over gravity.",
         }
-    if _has_vars(vset, {"m", "r"}) and "sqrt" in expression.lower():
+    if _has_vars(evset, {"m", "r"}) and "sqrt" in expression.lower():
         return {
             "law_name": "Gravitational Escape Velocity Law",
             "law_family": "Astrophysics",
             "canonical_form": "v_e = sqrt(2 * G * M / r)",
             "description": "Minimum speed to escape a gravitational body.",
         }
-    if _has_vars(vset, {"a", "t"}) and ("**4" in str(expr)):
+    if _has_vars(evset, {"a", "t"}) and ("**4" in expr_str):
         return {
             "law_name": "Stefan-Boltzmann Radiation Law",
             "law_family": "Thermodynamics",
             "canonical_form": "P = sigma * A * T^4",
             "description": "Radiated power scales with surface area and fourth power of temperature.",
         }
-    if _has_vars(vset, {"k", "x"}) and ("x**2" in str(expr) or "square(x)" in expression):
+    if _has_vars(evset, {"k", "x"}) and ("x**2" in expr_str or "square(x)" in expression):
         return {
             "law_name": "Hooke's Elastic Potential Energy Law",
             "law_family": "Classical Mechanics",
