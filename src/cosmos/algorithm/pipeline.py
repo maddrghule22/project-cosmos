@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Tuple
 import numpy as np
 import pandas as pd
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.feature_selection import mutual_info_regression
 from sklearn.model_selection import train_test_split
 import sympy as sp
@@ -42,10 +43,15 @@ def _analyze_variables_algebraic(
     feature_names: List[str],
     threshold: float,
 ) -> Dict[str, Any]:
-    """Screen relevant vs irrelevant variables on training split only."""
+    """Screen relevant vs irrelevant variables on training split using MI + RF importance."""
     mi = mutual_info_regression(X_train, y_train, random_state=0)
-    max_mi = max(float(np.max(mi)), 1e-12)
-    scores = {name: round(float(val / max_mi), 4) for name, val in zip(feature_names, mi)}
+    mi_norm = mi / max(float(np.max(mi)), 1e-12)
+    rf = RandomForestRegressor(n_estimators=60, random_state=0)
+    rf.fit(X_train, y_train)
+    rf_imp = rf.feature_importances_
+    rf_norm = rf_imp / max(float(np.max(rf_imp)), 1e-12)
+    combined = np.maximum(mi_norm, rf_norm)
+    scores = {name: round(float(val), 4) for name, val in zip(feature_names, combined)}
     selected = [name for name, sc in scores.items() if sc >= threshold]
     if not selected:
         selected = [max(scores, key=lambda k: scores[k])]
