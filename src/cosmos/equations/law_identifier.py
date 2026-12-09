@@ -159,6 +159,42 @@ def identify_scientific_law(
             "description": "Potential energy stored in a linear spring.",
         }
 
+    # Match against the 200-law catalog by physical variable signature
+    if not evset.issubset({"x", "x1", "x2"}):
+        from cosmos.generators.law_library import ALGEBRAIC_LAWS
+
+        matches = [
+            spec for spec in ALGEBRAIC_LAWS.values()
+            if {v.lower() for v in spec.variables} == evset
+        ]
+        if matches:
+            best = matches[0]
+            if len(matches) > 1 and expr is not None:
+                has_trig = expr.has(sp.sin, sp.cos)
+                has_exp_l = expr.has(sp.exp)
+                has_log_l = expr.has(sp.log)
+                has_div = len(denom_vars_lower) > 0
+                for cand in matches:
+                    ceq = cand.equation.lower()
+                    if has_div and "/" in ceq:
+                        best = cand
+                        break
+                    if has_trig and ("sin" in ceq or "cos" in ceq):
+                        best = cand
+                        break
+                    if has_exp_l and "exp" in ceq:
+                        best = cand
+                        break
+                    if has_log_l and "log" in ceq:
+                        best = cand
+                        break
+            return {
+                "law_name": best.name,
+                "law_family": best.category,
+                "canonical_form": f"{target_name} = {best.equation}",
+                "description": f"Matched {best.name} ({best.law_id}) from the 200-law COSMOS catalog.",
+            }
+
     # General mathematical law classification
     if expr is not None:
         has_sin_cos = expr.has(sp.sin, sp.cos)

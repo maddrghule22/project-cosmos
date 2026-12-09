@@ -1,4 +1,4 @@
-"""Expanded 28-law library (20 Algebraic/Physics + 8 ODE systems) for PROJECT COSMOS."""
+"""Expanded 200-law library (180 Algebraic/Physics + 20 ODE systems) for PROJECT COSMOS."""
 
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Tuple
@@ -147,6 +147,11 @@ ODE_LAWS: Dict[str, ODELawSpec] = {
         [[1.0, 0.0], [0.0, 1.5], [1.0, -1.0]], 10.0, lambda t, y: [-0.5 * y[0] + y[1], -y[0] - 0.2 * y[1]],
     ),
 }
+
+from .law_catalog_200 import EXTRA_ALGEBRAIC_LAWS, EXTRA_ODE_LAWS  # noqa: E402
+
+ALGEBRAIC_LAWS.update(EXTRA_ALGEBRAIC_LAWS)
+ODE_LAWS.update(EXTRA_ODE_LAWS)
 
 
 def sample_algebraic_law(
