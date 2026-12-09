@@ -1,0 +1,10 @@
+{
+  "dataset_id": "A03",
+  "name": "Trigonometric Sine",
+  "equation": "y = sin(x)",
+  "sympy_expression": "sin(x)",
+  "variables": [
+    "x"
+  ],
+  "constants": {}
+}

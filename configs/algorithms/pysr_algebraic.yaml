@@ -1,0 +1,37 @@
+algorithm:
+  name: pysr
+  task: algebraic_symbolic_regression
+
+search:
+  niterations: 40
+  populations: 6
+  population_size: 30
+  procs: 0
+
+operators:
+  binary:
+    - "+"
+    - "-"
+    - "*"
+    - "/"
+  unary:
+    - square
+    - sin
+    - cos
+    - exp
+    - log
+    - sqrt
+
+complexity:
+  maxsize: 20
+  maxdepth: 10
+
+selection:
+  model_selection: best
+  validation_tolerance: 1.05
+
+reproducibility:
+  random_state: 42
+
+output:
+  directory: results/phase_12/checkpoints

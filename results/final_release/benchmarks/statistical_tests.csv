@@ -1,0 +1,16 @@
+track,comparator,metric,cosmos_minus_comp,ci95_halfwidth,p_value,n_pairs
+algebraic,PySR,rmse,0.6523,0.305,8e-05,70
+algebraic,PySR,structural_recovery,-0.1,0.0905,0.03381,70
+algebraic,PySR,variable_f1,-0.0656,0.0312,0.0001,70
+algebraic,PySR,complexity,-2.0286,0.5682,0.0,70
+algebraic,PySR,runtime_seconds,9.818,2.0489,0.0,70
+algebraic,PolyLasso,rmse,0.6486,0.3188,0.00016,70
+algebraic,PolyLasso,structural_recovery,0.4714,0.1178,0.0,70
+algebraic,PolyLasso,variable_f1,0.2572,0.0693,0.0,70
+algebraic,PolyLasso,complexity,-7.5857,2.8991,0.0,70
+algebraic,PolyLasso,runtime_seconds,11.2929,1.9114,0.0,70
+algebraic,RandomForest,rmse,0.4509,0.3003,0.00442,70
+algebraic,RandomForest,structural_recovery,0.4714,0.1178,0.0,70
+algebraic,RandomForest,variable_f1,-0.0656,0.0312,0.0001,70
+algebraic,RandomForest,complexity,-1996.0714,0.4657,0.0,70
+algebraic,RandomForest,runtime_seconds,9.9522,1.8534,0.0,70

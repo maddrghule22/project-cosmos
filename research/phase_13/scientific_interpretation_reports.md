@@ -1,0 +1,3 @@
+# Scientific Interpretation Reports — PROJECT COSMOS (Phase 13)
+
+Generated structured JSON reports for all 6 Phase 12 discovered equations (`results/phase_13/equation_reports/{A01,A02,A03,A04,A05,A07}_report.json`), `A02` coefficient recovery (`relative_l2_error = 2.00e-08` in [A02_coeff_recovery.json](file:///c:/Users/darsh/OneDrive/Desktop/project%20cosmos/results/phase_13/coefficient_analysis/A02_coeff_recovery.json)), and Newton's 2nd Law dimensional checks ([newton_checks.json](file:///c:/Users/darsh/OneDrive/Desktop/project%20cosmos/results/phase_13/dimensional_validation/newton_checks.json)).

@@ -1,0 +1,17 @@
+flowchart TD
+    A["M01: Data Ingestion / M02: Synthetic Physics Generator"] --> B["Validated Immutable Dataset"]
+    B --> C["M03: Preprocessing Pipeline<br/>(Noise, Missingness, Dummy Vars, Train/Val/OOD Splits)"]
+
+    C --> D{"Discovery Track"}
+    D -->|"Track A: Algebraic"| E["M04: Algebraic Discovery<br/>(PySR / Lasso / OLS)"]
+    D -->|"Track B: ODE"| F["M05: ODE Discovery<br/>(PySINDy / WSINDy / E-SINDy)"]
+
+    E --> G["Standardized DiscoveryResult"]
+    F --> G
+
+    G --> H["M06: Equation Normalizer<br/>(SymPy Simplification & Equivalence)"]
+    H --> I["M07: Physical Validator<br/>(Units, Domain, Conservation)"]
+    I --> J["M08: Reliability Evaluator & M09: Generalization Tester<br/>(In-Domain, OOD, Stability, Structure)"]
+
+    J --> K["M10: Experiment Manager<br/>(Manifest & Results Storage)"]
+    K --> L["M11: Visualization Engine & M12: Research Reporting"]

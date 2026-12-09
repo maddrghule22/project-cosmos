@@ -1,0 +1,32 @@
+{
+  "dataset_id": "A06",
+  "track": "algebraic",
+  "difficulty": "medium",
+  "train_domain": {
+    "x1": [
+      -3.0,
+      3.0
+    ],
+    "x2": [
+      -3.0,
+      3.0
+    ]
+  },
+  "ood_domain": {
+    "x1": [
+      3.0,
+      6.0
+    ],
+    "x2": [
+      3.0,
+      6.0
+    ]
+  },
+  "units": {
+    "x1": "dimensionless",
+    "x2": "dimensionless",
+    "y": "dimensionless"
+  },
+  "dummy_variables": [],
+  "source": "synthetic"
+}

@@ -1,0 +1,33 @@
+dataset:
+  id: O03
+  type: ode
+  system: harmonic_oscillator
+
+parameters:
+  omega: 2.0
+
+initial_conditions:
+  - [1.0, 0.0]
+  - [2.0, 0.0]
+  - [0.0, 1.0]
+  - [-1.0, 0.5]
+  - [0.5, -1.0]
+
+integration:
+  start_time: 0.0
+  end_time: 10.0
+  sample_count: 500
+  method: DOP853
+  rtol: 1.0e-9
+  atol: 1.0e-11
+
+noise:
+  type: gaussian
+  level: 0.01
+
+missing:
+  type: random
+  fraction: 0.0
+
+reproducibility:
+  seed: 42

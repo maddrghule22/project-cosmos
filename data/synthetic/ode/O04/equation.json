@@ -1,0 +1,17 @@
+{
+  "dataset_id": "O04",
+  "name": "Damped Harmonic Oscillator",
+  "original_equation": "d2x/dt2 = -c*dx/dt - k*x",
+  "first_order_form": "dx/dt = v; dv/dt = -0.6*v - 4.0*x",
+  "state_variables": [
+    "x",
+    "v"
+  ],
+  "units": {
+    "t": "s",
+    "x": "m",
+    "v": "m/s",
+    "c": "1/s",
+    "k": "1/s^2"
+  }
+}

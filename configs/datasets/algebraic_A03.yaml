@@ -1,0 +1,27 @@
+dataset:
+  id: A03
+  type: algebraic
+  equation: "sin(x)"
+  variables:
+    - x
+
+sampling:
+  method: uniform
+  sample_count: 1000
+  ranges:
+    x: [-6.28, 6.28]
+
+noise:
+  type: gaussian
+  level: 0.05
+  apply_to: target
+
+missing:
+  type: random
+  fraction: 0.0
+
+irrelevant_variables:
+  count: 2
+
+reproducibility:
+  seed: 42

@@ -1,0 +1,7 @@
+track: algebraic
+benchmarks: [A01, A02, A03, A04, A06, A07]
+seeds: [0, 1, 2, 3, 4]
+pysr:
+  niterations: 18
+  populations: 4
+  population_size: 24

@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: cosmos
+Version: 0.1.0
+Summary: PROJECT COSMOS: Noise-Robust and Generalization-Aware Scientific Equation Discovery
+Requires-Python: >=3.11

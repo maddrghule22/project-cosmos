@@ -1,0 +1,4 @@
+algorithm,n,rmse_median,ood_rmse_median,recovery_rate,complexity_mean,runtime_mean,peak_mem_mean
+COSMOS,60,0.0212,0.0169,1.0,1.55,1.8566,0.2526
+PySINDy,60,0.0239,0.0237,0.7333333333333333,1.7167,0.0564,0.1588
+SparsePolyODE,60,0.2435,0.2021,0.9666666666666667,2.3667,0.0252,0.0926

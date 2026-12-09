@@ -1,0 +1,233 @@
+"""Identify named physical and mathematical laws from discovered equations and variables."""
+
+from typing import Dict, List
+import sympy as sp
+
+
+def _has_vars(vars_lower: set[str], required: set[str]) -> bool:
+    return required.issubset(vars_lower)
+
+
+def identify_scientific_law(
+    expression: str,
+    variables: List[str],
+    target_name: str = "y",
+    track: str = "algebraic",
+) -> Dict[str, str]:
+    """Classify a discovered expression into a named physical or mathematical law."""
+    vset = {v.lower() for v in variables}
+    tlow = target_name.lower()
+
+    if track == "ode":
+        expr_low = expression.lower()
+        if "x*y" in expr_low or ("x * y" in expr_low):
+            return {
+                "law_name": "Lotka-Volterra Predator-Prey Law",
+                "law_family": "Nonlinear Coupled ODE",
+                "canonical_form": "dx/dt = a*x - b*x*y; dy/dt = c*x*y - d*y",
+                "description": "Coupled population dynamics with bilinear interaction.",
+            }
+        if "x^2" in expr_low or "x**2" in expr_low:
+            if "v" in vset:
+                return {
+                    "law_name": "Van der Pol / Nonlinear Oscillator",
+                    "law_family": "Nonlinear 2nd-Order ODE",
+                    "canonical_form": "dx/dt = v; dv/dt = mu*(1 - x^2)*v - x",
+                    "description": "Self-sustaining nonlinear oscillator with cubic/quadratic damping.",
+                }
+            return {
+                "law_name": "Logistic Growth Law",
+                "law_family": "Nonlinear 1st-Order ODE",
+                "canonical_form": "dx/dt = r*x*(1 - x/K)",
+                "description": "Self-limiting growth toward carrying capacity K.",
+            }
+        if len(variables) == 2 and "v" in vset and "x" in vset:
+            if "*v" in expr_low.split(";")[-1].replace(" ", ""):
+                return {
+                    "law_name": "Damped Harmonic Oscillator Law",
+                    "law_family": "Linear 2nd-Order Dissipative ODE",
+                    "canonical_form": "dx/dt = v; dv/dt = -c*v - k*x",
+                    "description": "Linear restoring force with viscous damping.",
+                }
+            return {
+                "law_name": "Simple Harmonic Oscillator Law (Hooke's Dynamics)",
+                "law_family": "Conservative 2nd-Order ODE",
+                "canonical_form": "dx/dt = v; dv/dt = -omega^2 * x",
+                "description": "Undamped periodic oscillation conserving mechanical energy.",
+            }
+        if len(variables) == 1:
+            return {
+                "law_name": "First-Order Exponential Law (Decay / Growth)",
+                "law_family": "Linear 1st-Order ODE",
+                "canonical_form": "dx/dt = +/- k*x",
+                "description": "Rate of change proportional to current state.",
+            }
+        return {
+            "law_name": "Coupled Linear Dynamical System",
+            "law_family": "Linear Autonomous ODE",
+            "canonical_form": "dx/dt = A*x",
+            "description": "Multi-state linear differential system.",
+        }
+
+    # Algebraic & Physical laws
+    try:
+        syms = {v: sp.Symbol(v) for v in variables}
+        expr = sp.simplify(sp.sympify(expression, locals=syms))
+    except Exception:
+        expr = None
+
+    # Named physical laws by variable signature + structure
+    if _has_vars(vset, {"m", "a"}) and (tlow in ("f", "force", "y")):
+        return {
+            "law_name": "Newton's Second Law of Motion (Force Law)",
+            "law_family": "Classical Mechanics",
+            "canonical_form": "F = m * a",
+            "description": "Net force equals mass times acceleration.",
+        }
+    if _has_vars(vset, {"m", "v"}) and ("v**2" in str(expr) or "square(v)" in expression):
+        return {
+            "law_name": "Kinetic Energy Law",
+            "law_family": "Classical Mechanics",
+            "canonical_form": "K = 0.5 * m * v^2",
+            "description": "Translational kinetic energy proportional to mass and squared speed.",
+        }
+    if _has_vars(vset, {"m1", "m2", "r"}) and ("r**2" in str(expr) or "/r**" in str(expr).replace(" ", "")):
+        return {
+            "law_name": "Newton's Law of Universal Gravitation",
+            "law_family": "Gravitation",
+            "canonical_form": "F = G * m1 * m2 / r^2",
+            "description": "Inverse-square gravitational attraction between two masses.",
+        }
+    if _has_vars(vset, {"q1", "q2", "r"}):
+        return {
+            "law_name": "Coulomb's Electrostatic Force Law",
+            "law_family": "Electromagnetism",
+            "canonical_form": "F = k * q1 * q2 / r^2",
+            "description": "Inverse-square electrostatic force between two charges.",
+        }
+    if _has_vars(vset, {"n", "t", "v"}):
+        return {
+            "law_name": "Ideal Gas Law",
+            "law_family": "Thermodynamics",
+            "canonical_form": "P = n * R * T / V",
+            "description": "Pressure proportional to moles and temperature, inversely proportional to volume.",
+        }
+    if _has_vars(vset, {"i", "r"}) and len(vset) == 2:
+        return {
+            "law_name": "Ohm's Law",
+            "law_family": "Electromagnetism / Circuits",
+            "canonical_form": "V = I * R",
+            "description": "Voltage proportional to current and electrical resistance.",
+        }
+    if _has_vars(vset, {"l", "g"}) and "sqrt" in expression.lower():
+        return {
+            "law_name": "Simple Pendulum Period Law",
+            "law_family": "Classical Mechanics",
+            "canonical_form": "T = 2 * pi * sqrt(L / g)",
+            "description": "Oscillation period proportional to square root of length over gravity.",
+        }
+    if _has_vars(vset, {"m", "r"}) and "sqrt" in expression.lower():
+        return {
+            "law_name": "Gravitational Escape Velocity Law",
+            "law_family": "Astrophysics",
+            "canonical_form": "v_e = sqrt(2 * G * M / r)",
+            "description": "Minimum speed to escape a gravitational body.",
+        }
+    if _has_vars(vset, {"a", "t"}) and ("**4" in str(expr)):
+        return {
+            "law_name": "Stefan-Boltzmann Radiation Law",
+            "law_family": "Thermodynamics",
+            "canonical_form": "P = sigma * A * T^4",
+            "description": "Radiated power scales with surface area and fourth power of temperature.",
+        }
+    if _has_vars(vset, {"k", "x"}) and ("x**2" in str(expr) or "square(x)" in expression):
+        return {
+            "law_name": "Hooke's Elastic Potential Energy Law",
+            "law_family": "Classical Mechanics",
+            "canonical_form": "U = 0.5 * k * x^2",
+            "description": "Potential energy stored in a linear spring.",
+        }
+
+    # General mathematical law classification
+    if expr is not None:
+        has_sin_cos = expr.has(sp.sin, sp.cos)
+        has_exp = expr.has(sp.exp)
+        has_log = expr.has(sp.log)
+        has_sqrt = any(isinstance(n, sp.Pow) and n.exp == sp.Rational(1, 2) for n in sp.preorder_traversal(expr))
+        _, denom = sp.fraction(expr)
+        has_denom_var = len(denom.free_symbols) > 0
+
+        if has_sin_cos and has_exp:
+            return {
+                "law_name": "Damped Harmonic / Oscillatory Wave Law",
+                "law_family": "Mixed Exponential-Trigonometric",
+                "canonical_form": "y = A * exp(-a*x) * sin(w*x)",
+                "description": "Exponentially decaying sinusoidal oscillation.",
+            }
+        if has_sin_cos and expr.is_polynomial(*expr.free_symbols) is False and len(expr.free_symbols) == 1:
+            if expr.has(sp.Pow):
+                return {
+                    "law_name": "Mixed Nonlinear Polynomial-Trigonometric Law",
+                    "law_family": "Mixed Nonlinear",
+                    "canonical_form": "y = P(x) + a * sin(x)",
+                    "description": "Combined polynomial trend and periodic modulation.",
+                }
+            return {
+                "law_name": "Harmonic / Trigonometric Law",
+                "law_family": "Periodic Function",
+                "canonical_form": "y = A * sin(w*x + phi)",
+                "description": "Purely periodic sinusoidal relationship.",
+            }
+        if has_exp:
+            return {
+                "law_name": "Exponential Law (Decay / Growth)",
+                "law_family": "Exponential",
+                "canonical_form": "y = A * exp(k*x)",
+                "description": "Exponential scaling with respect to input.",
+            }
+        if has_log:
+            return {
+                "law_name": "Logarithmic Scaling Law",
+                "law_family": "Logarithmic",
+                "canonical_form": "y = a * ln(x + b)",
+                "description": "Logarithmic growth relationship.",
+            }
+        if has_sqrt:
+            return {
+                "law_name": "Square-Root / Power-1/2 Law",
+                "law_family": "Radical",
+                "canonical_form": "y = a * sqrt(x + b)",
+                "description": "Sublinear square-root scaling.",
+            }
+        if has_denom_var:
+            return {
+                "law_name": "Rational / Inverse Law",
+                "law_family": "Rational Function",
+                "canonical_form": "y = P(x) / Q(x)",
+                "description": "Rational dependence with polynomial denominator.",
+            }
+        if len(expr.free_symbols) == 1:
+            sym = next(iter(expr.free_symbols))
+            if expr.is_polynomial(sym):
+                deg = sp.degree(expr, sym)
+                names = {0: "Constant Law", 1: "Linear Law", 2: "Quadratic Polynomial Law", 3: "Cubic Polynomial Law"}
+                return {
+                    "law_name": names.get(deg, f"Degree-{deg} Polynomial Law"),
+                    "law_family": "Polynomial",
+                    "canonical_form": f"Degree-{deg} polynomial in {sym}",
+                    "description": f"Polynomial relationship of degree {deg}.",
+                }
+        if len(expr.free_symbols) > 1:
+            return {
+                "law_name": "Multivariable Algebraic Law",
+                "law_family": "Multivariable",
+                "canonical_form": f"{target_name} = f({', '.join(sorted(s.name for s in expr.free_symbols))})",
+                "description": "Multi-input algebraic physical/mathematical relationship.",
+            }
+
+    return {
+        "law_name": "General Symbolic Mathematical Law",
+        "law_family": "Symbolic",
+        "canonical_form": f"{target_name} = {expression}",
+        "description": "Discovered symbolic relationship.",
+    }

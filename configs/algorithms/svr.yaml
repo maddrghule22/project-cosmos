@@ -1,0 +1,5 @@
+algorithm: svr
+params:
+  kernel: rbf
+  C: 10.0
+  epsilon: 0.01

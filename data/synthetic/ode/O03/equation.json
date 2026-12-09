@@ -1,0 +1,16 @@
+{
+  "dataset_id": "O03",
+  "name": "Simple Harmonic Oscillator",
+  "original_equation": "d2x/dt2 = -w**2*x",
+  "first_order_form": "dx/dt = v; dv/dt = -4.0*x",
+  "state_variables": [
+    "x",
+    "v"
+  ],
+  "units": {
+    "t": "s",
+    "x": "m",
+    "v": "m/s",
+    "w": "rad/s"
+  }
+}

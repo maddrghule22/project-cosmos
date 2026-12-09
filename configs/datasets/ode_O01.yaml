@@ -1,0 +1,33 @@
+dataset:
+  id: O01
+  type: ode
+  system: exponential_decay
+
+parameters:
+  k: 0.5
+
+initial_conditions:
+  - [10.0]
+  - [5.0]
+  - [2.5]
+  - [15.0]
+  - [8.0]
+
+integration:
+  start_time: 0.0
+  end_time: 10.0
+  sample_count: 500
+  method: DOP853
+  rtol: 1.0e-9
+  atol: 1.0e-11
+
+noise:
+  type: gaussian
+  level: 0.01
+
+missing:
+  type: random
+  fraction: 0.0
+
+reproducibility:
+  seed: 42

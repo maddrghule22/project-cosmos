@@ -1,0 +1,5 @@
+algorithm: lasso
+params:
+  degree: 2
+  alpha: 0.001
+  max_iter: 20000

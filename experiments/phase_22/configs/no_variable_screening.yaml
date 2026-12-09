@@ -1,0 +1,14 @@
+experiment:
+  name: cosmos_phase_22_A1
+  variant: A1
+  seeds: [11, 22, 33, 44, 55]
+components:
+  variable_screening: false
+  complexity_optimization: true
+  uncertainty_estimation: true
+  physics_validation: true
+  ood_evaluation: true
+discovery:
+  niterations: 20
+  populations: 4
+  population_size: 24

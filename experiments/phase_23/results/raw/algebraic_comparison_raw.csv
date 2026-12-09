@@ -1,0 +1,351 @@
+algorithm,benchmark,condition,seed,status,equation,rmse,ood_rmse,structural_recovery,variable_f1,complexity,runtime_seconds,peak_memory_mb
+PySR,A01,clean,0,ok,x*3.0 + 5.0,0.0,0.0,True,1.0,5.0,25.4457,2.512
+PolyLasso,A01,clean,0,ok,LassoPoly3(2 terms),0.029636,0.086,False,1.0,2.0,0.9918,0.217
+RandomForest,A01,clean,0,ok,NonSymbolic(RandomForestRegressor),0.050808,7.892738,False,1.0,2000.0,2.529,0.252
+AI_Feynman,A01,clean,0,unsupported,,,,,,,,
+COSMOS,A01,clean,0,ok,3.0*x + 4.9999998,0.0,0.0,True,1.0,5.0,8.9978,3.093
+PySR,A01,clean,1,ok,x + x + x - 1*(-5.0),0.0,0.0,True,1.0,5.0,1.5868,0.215
+PolyLasso,A01,clean,1,ok,LassoPoly3(2 terms),0.033454,0.101432,False,1.0,2.0,0.9138,0.205
+RandomForest,A01,clean,1,ok,NonSymbolic(RandomForestRegressor),0.06609,8.165062,False,1.0,2000.0,2.2981,0.255
+AI_Feynman,A01,clean,1,unsupported,,,,,,,,
+COSMOS,A01,clean,1,ok,3.0*x + 5.0,0.0,0.0,True,1.0,5.0,5.7508,0.837
+PySR,A01,clean,2,ok,x*3.0 + 5.0,0.0,0.0,True,1.0,5.0,1.4574,0.258
+PolyLasso,A01,clean,2,ok,LassoPoly3(2 terms),0.030585,0.090228,False,1.0,2.0,0.9334,0.204
+RandomForest,A01,clean,2,ok,NonSymbolic(RandomForestRegressor),0.049926,8.563834,False,1.0,2000.0,2.411,0.25
+AI_Feynman,A01,clean,2,unsupported,,,,,,,,
+COSMOS,A01,clean,2,ok,3.0*x + 5.0,0.0,0.0,True,1.0,5.0,6.0784,0.772
+PySR,A01,clean,3,ok,x + x + x + 5.0,0.0,0.0,True,1.0,5.0,1.508,0.24
+PolyLasso,A01,clean,3,ok,LassoPoly3(2 terms),0.02566,0.085966,False,1.0,2.0,0.9429,0.202
+RandomForest,A01,clean,3,ok,NonSymbolic(RandomForestRegressor),0.065082,7.861768,False,1.0,2000.0,2.3951,0.252
+AI_Feynman,A01,clean,3,unsupported,,,,,,,,
+COSMOS,A01,clean,3,ok,3.0*x + 5.0,0.0,0.0,True,1.0,5.0,5.7683,0.782
+PySR,A01,clean,4,ok,x + x + x + 5.0,0.0,0.0,True,1.0,5.0,1.4787,0.271
+PolyLasso,A01,clean,4,ok,LassoPoly3(2 terms),0.029596,0.088627,False,1.0,2.0,0.8282,0.204
+RandomForest,A01,clean,4,ok,NonSymbolic(RandomForestRegressor),0.08899,7.777382,False,1.0,2000.0,2.4735,0.25
+AI_Feynman,A01,clean,4,unsupported,,,,,,,,
+COSMOS,A01,clean,4,ok,3.0*x + 5.0,0.0,0.0,True,1.0,5.0,6.5678,0.863
+PySR,A01,robust_n10_d5,0,ok,(x + 1.6615726)*2.995425,0.686966,0.047583,False,1.0,5.0,1.6668,0.293
+PolyLasso,A01,robust_n10_d5,0,ok,LassoPoly3(8 terms),0.690651,0.224214,False,0.2857,8.0,0.9052,0.49
+RandomForest,A01,robust_n10_d5,0,ok,NonSymbolic(RandomForestRegressor),0.715985,8.014618,False,1.0,2000.0,2.5461,0.237
+AI_Feynman,A01,robust_n10_d5,0,unsupported,,,,,,,,
+COSMOS,A01,robust_n10_d5,0,ok,x + 5.353439,3.606521,10.513555,False,1.0,3.0,10.2573,1.299
+PySR,A01,robust_n10_d5,1,ok,x + x + x + 5.000963,0.398535,0.000963,False,1.0,5.0,1.483,0.22
+PolyLasso,A01,robust_n10_d5,1,ok,LassoPoly3(6 terms),0.402998,0.083741,False,0.3333,6.0,0.967,0.498
+RandomForest,A01,robust_n10_d5,1,ok,NonSymbolic(RandomForestRegressor),0.451695,7.235329,False,1.0,2000.0,2.6036,0.245
+AI_Feynman,A01,robust_n10_d5,1,unsupported,,,,,,,,
+COSMOS,A01,robust_n10_d5,1,ok,3.011084*x + 4.991883,0.403252,0.05209,False,0.6667,5.0,11.766,1.536
+PySR,A01,robust_n10_d5,2,ok,(x + 1.6594007)/0.3338991,0.518739,0.058494,False,1.0,5.0,1.6185,0.267
+PolyLasso,A01,robust_n10_d5,2,ok,LassoPoly3(17 terms),0.591064,0.373218,False,0.2857,17.0,1.0127,0.495
+RandomForest,A01,robust_n10_d5,2,ok,NonSymbolic(RandomForestRegressor),0.655246,8.555127,False,1.0,2000.0,2.3578,0.236
+AI_Feynman,A01,robust_n10_d5,2,unsupported,,,,,,,,
+COSMOS,A01,robust_n10_d5,2,ok,x + 5.093498,3.655863,11.088621,False,1.0,3.0,7.6014,0.818
+PySR,A01,robust_n10_d5,3,ok,(x - 1*(-1.6634817))*3.0269563,0.467515,0.184377,False,1.0,5.0,1.5569,0.226
+PolyLasso,A01,robust_n10_d5,3,ok,LassoPoly3(3 terms),0.474581,0.114642,False,0.4,3.0,1.0426,0.492
+RandomForest,A01,robust_n10_d5,3,ok,NonSymbolic(RandomForestRegressor),0.528917,8.605932,False,1.0,2000.0,2.4485,0.255
+AI_Feynman,A01,robust_n10_d5,3,unsupported,,,,,,,,
+COSMOS,A01,robust_n10_d5,3,ok,3.0114188*x + 5.0681796,0.54533,0.131057,False,0.6667,5.0,12.0149,1.418
+PySR,A01,robust_n10_d5,4,ok,(x + 1.6602998)*2.9951687,0.595199,0.053738,False,1.0,5.0,1.5505,0.272
+PolyLasso,A01,robust_n10_d5,4,ok,LassoPoly3(3 terms),0.589505,0.348732,False,0.5,3.0,0.8298,0.5
+RandomForest,A01,robust_n10_d5,4,ok,NonSymbolic(RandomForestRegressor),0.682017,8.478985,False,1.0,2000.0,2.5584,0.242
+AI_Feynman,A01,robust_n10_d5,4,unsupported,,,,,,,,
+COSMOS,A01,robust_n10_d5,4,ok,2.9859574*x + 4.9603815,0.612709,0.117149,False,1.0,5.0,9.261,1.028
+PySR,A02,clean,0,ok,x*(x + x - 1*(-3.0)) + 0.99999994,0.0,0.0,True,1.0,9.0,1.6408,0.255
+PolyLasso,A02,clean,0,ok,LassoPoly3(3 terms),0.050893,0.424751,False,1.0,3.0,0.8023,0.204
+RandomForest,A02,clean,0,ok,NonSymbolic(RandomForestRegressor),0.120639,55.00058,False,1.0,2000.0,2.7366,0.248
+AI_Feynman,A02,clean,0,unsupported,,,,,,,,
+COSMOS,A02,clean,0,ok,(x + 1.0)*(2*x + 1.0),0.0,0.0,True,1.0,9.0,12.1404,1.139
+PySR,A02,clean,1,ok,x*(x + x + 3.0) + 0.99999994,0.0,0.0,True,1.0,9.0,1.6123,0.224
+PolyLasso,A02,clean,1,ok,LassoPoly3(3 terms),0.034963,0.355498,False,1.0,3.0,0.8894,0.2
+RandomForest,A02,clean,1,ok,NonSymbolic(RandomForestRegressor),0.178076,57.143169,False,1.0,2000.0,2.518,0.237
+AI_Feynman,A02,clean,1,unsupported,,,,,,,,
+COSMOS,A02,clean,1,ok,square(x),6.856896,50.339039,False,1.0,2.0,13.8,1.124
+PySR,A02,clean,2,ok,x**2 + x + (x + 1.0)**2,0.0,0.0,True,1.0,10.0,1.5397,0.23
+PolyLasso,A02,clean,2,ok,LassoPoly3(3 terms),0.04565,0.452178,False,1.0,3.0,0.9534,0.204
+RandomForest,A02,clean,2,ok,NonSymbolic(RandomForestRegressor),0.130501,60.1115,False,1.0,2000.0,2.499,0.249
+AI_Feynman,A02,clean,2,unsupported,,,,,,,,
+COSMOS,A02,clean,2,ok,(x + 0.99999994)*(2*x + 1.0000001),0.0,0.0,True,1.0,9.0,13.0446,1.279
+PySR,A02,clean,3,ok,(x + 0.99999994)*(x + x + 1.0),0.0,1e-06,True,1.0,9.0,1.759,0.274
+PolyLasso,A02,clean,3,ok,LassoPoly3(3 terms),0.033985,0.370898,False,1.0,3.0,0.975,0.204
+RandomForest,A02,clean,3,ok,NonSymbolic(RandomForestRegressor),0.151308,54.505773,False,1.0,2000.0,2.4284,0.251
+AI_Feynman,A02,clean,3,unsupported,,,,,,,,
+COSMOS,A02,clean,3,ok,x*(2*x + 3.0) + 0.99999994,0.0,0.0,True,1.0,9.0,13.5528,1.269
+PySR,A02,clean,4,ok,x**2 + x + (x + 1.0)**2,0.0,0.0,True,1.0,10.0,1.5312,0.207
+PolyLasso,A02,clean,4,ok,LassoPoly3(4 terms),0.026395,0.239041,False,1.0,4.0,0.8552,0.201
+RandomForest,A02,clean,4,ok,NonSymbolic(RandomForestRegressor),0.192222,54.251681,False,1.0,2000.0,2.4531,0.234
+AI_Feynman,A02,clean,4,unsupported,,,,,,,,
+COSMOS,A02,clean,4,ok,2.0000155*square(x + 0.7499886) - 0.125001,4.9e-05,0.000344,True,1.0,8.0,11.9309,1.074
+PySR,A02,robust_n10_d5,0,ok,1.98793418745744*(x - 1*(-0.74616355))**2,1.018081,0.450594,False,1.0,7.0,1.8113,0.3
+PolyLasso,A02,robust_n10_d5,0,ok,LassoPoly3(7 terms),1.040382,0.826002,False,0.4,7.0,0.9405,0.489
+RandomForest,A02,robust_n10_d5,0,ok,NonSymbolic(RandomForestRegressor),1.138998,54.046868,False,1.0,2000.0,2.4773,0.241
+AI_Feynman,A02,robust_n10_d5,0,unsupported,,,,,,,,
+COSMOS,A02,robust_n10_d5,0,ok,square(-x - 1.8093779),3.024533,25.470555,False,0.6667,6.0,9.888,0.889
+PySR,A02,robust_n10_d5,1,ok,1.97220579750086*(x + 0.76262)**2,0.606741,0.675745,False,1.0,7.0,1.8089,0.306
+PolyLasso,A02,robust_n10_d5,1,ok,LassoPoly3(8 terms),0.614528,1.026587,False,0.3333,8.0,1.1139,0.493
+RandomForest,A02,robust_n10_d5,1,ok,NonSymbolic(RandomForestRegressor),0.703519,52.813704,False,1.0,2000.0,2.5655,0.236
+AI_Feynman,A02,robust_n10_d5,1,unsupported,,,,,,,,
+COSMOS,A02,robust_n10_d5,1,ok,1.97039792383112*square(x + 0.76172674),0.606218,0.768089,False,1.0,6.0,17.1202,1.751
+PySR,A02,robust_n10_d5,2,ok,(-x/0.71141243 - 1.0569472)**2,0.789826,0.83108,False,1.0,7.0,1.8869,0.314
+PolyLasso,A02,robust_n10_d5,2,ok,LassoPoly3(20 terms),0.89753,1.491626,False,0.2857,20.0,1.0724,0.497
+RandomForest,A02,robust_n10_d5,2,ok,NonSymbolic(RandomForestRegressor),0.932488,57.960114,False,1.0,2000.0,2.6957,0.243
+AI_Feynman,A02,robust_n10_d5,2,unsupported,,,,,,,,
+COSMOS,A02,robust_n10_d5,2,ok,square(1.4060711*x + 1.0643101),0.709419,0.659057,False,1.0,6.0,14.418,1.479
+PySR,A02,robust_n10_d5,3,ok,1.98753660392004*(x + 0.75946844)**2,0.672803,0.170728,False,1.0,7.0,1.9021,0.379
+PolyLasso,A02,robust_n10_d5,3,ok,LassoPoly3(5 terms),0.681454,1.047037,False,0.3333,5.0,0.9534,0.492
+RandomForest,A02,robust_n10_d5,3,ok,NonSymbolic(RandomForestRegressor),0.839215,58.42317,False,1.0,2000.0,2.4624,0.252
+AI_Feynman,A02,robust_n10_d5,3,unsupported,,,,,,,,
+COSMOS,A02,robust_n10_d5,3,ok,2.00156001587637*square(x + 0.7505455),0.781998,0.201186,False,0.5,6.0,16.0122,1.561
+PySR,A02,robust_n10_d5,4,ok,(x + 0.75622857)**2/0.5078808,0.948741,1.003349,False,1.0,7.0,1.9248,0.323
+PolyLasso,A02,robust_n10_d5,4,ok,LassoPoly3(13 terms),0.929049,0.654611,False,0.3333,13.0,1.0326,0.498
+RandomForest,A02,robust_n10_d5,4,ok,NonSymbolic(RandomForestRegressor),1.127133,57.116121,False,1.0,2000.0,2.451,0.255
+AI_Feynman,A02,robust_n10_d5,4,unsupported,,,,,,,,
+COSMOS,A02,robust_n10_d5,4,ok,square(x + 1.8463187),2.443471,26.241222,False,1.0,4.0,14.2376,1.316
+PySR,A03,clean,0,ok,sin(x),0.0,0.0,True,1.0,2.0,7.8517,0.22
+PolyLasso,A03,clean,0,ok,LassoPoly3(4 terms),0.067007,28.863323,False,1.0,4.0,0.9264,0.204
+RandomForest,A03,clean,0,ok,NonSymbolic(RandomForestRegressor),0.011943,0.744908,False,1.0,2000.0,2.5395,0.25
+AI_Feynman,A03,clean,0,unsupported,,,,,,,,
+COSMOS,A03,clean,0,ok,sin(x),0.0,0.0,True,1.0,2.0,10.3072,0.942
+PySR,A03,clean,1,ok,sin(x),0.0,0.0,True,1.0,2.0,2.4427,0.257
+PolyLasso,A03,clean,1,ok,LassoPoly3(4 terms),0.069405,31.69968,False,1.0,4.0,0.9081,0.196
+RandomForest,A03,clean,1,ok,NonSymbolic(RandomForestRegressor),0.019211,0.703524,False,1.0,2000.0,2.4748,0.252
+AI_Feynman,A03,clean,1,unsupported,,,,,,,,
+COSMOS,A03,clean,1,ok,sin(x),0.0,0.0,True,1.0,2.0,5.7053,0.551
+PySR,A03,clean,2,ok,sin(x),0.0,0.0,True,1.0,2.0,1.9735,0.235
+PolyLasso,A03,clean,2,ok,LassoPoly3(4 terms),0.07043,33.928749,False,1.0,4.0,0.9848,0.203
+RandomForest,A03,clean,2,ok,NonSymbolic(RandomForestRegressor),0.012536,0.71836,False,1.0,2000.0,2.4833,0.25
+AI_Feynman,A03,clean,2,unsupported,,,,,,,,
+COSMOS,A03,clean,2,ok,sin(x),0.0,0.0,True,1.0,2.0,26.5756,2.052
+PySR,A03,clean,3,ok,sin(x),0.0,0.0,True,1.0,2.0,1.9133,0.198
+PolyLasso,A03,clean,3,ok,LassoPoly3(4 terms),0.059418,29.580936,False,1.0,4.0,1.0442,0.203
+RandomForest,A03,clean,3,ok,NonSymbolic(RandomForestRegressor),0.016275,0.706791,False,1.0,2000.0,2.7677,0.247
+AI_Feynman,A03,clean,3,unsupported,,,,,,,,
+COSMOS,A03,clean,3,ok,sin(x),0.0,0.0,True,1.0,2.0,22.8214,1.444
+PySR,A03,clean,4,ok,sin(x),0.0,0.0,True,1.0,2.0,2.3343,0.255
+PolyLasso,A03,clean,4,ok,LassoPoly3(4 terms),0.064185,29.535748,False,1.0,4.0,1.0484,0.205
+RandomForest,A03,clean,4,ok,NonSymbolic(RandomForestRegressor),0.021379,0.71409,False,1.0,2000.0,2.9563,0.251
+AI_Feynman,A03,clean,4,unsupported,,,,,,,,
+COSMOS,A03,clean,4,ok,sin(x),0.0,0.0,True,1.0,2.0,14.581,1.359
+PySR,A03,robust_n10_d5,0,ok,sin(x),0.085216,0.0,True,1.0,2.0,2.3547,0.287
+PolyLasso,A03,robust_n10_d5,0,ok,LassoPoly3(25 terms),0.112896,25.725591,False,0.2857,25.0,1.2273,0.488
+RandomForest,A03,robust_n10_d5,0,ok,NonSymbolic(RandomForestRegressor),0.08833,0.672167,False,1.0,2000.0,2.8686,0.253
+AI_Feynman,A03,robust_n10_d5,0,unsupported,,,,,,,,
+COSMOS,A03,robust_n10_d5,0,ok,sin(x),0.062137,0.0,True,1.0,2.0,20.6056,1.85
+PySR,A03,robust_n10_d5,1,ok,sin(x),0.057156,0.0,True,1.0,2.0,2.2365,0.254
+PolyLasso,A03,robust_n10_d5,1,ok,LassoPoly3(21 terms),0.100373,26.420777,False,0.2857,21.0,1.1196,0.503
+RandomForest,A03,robust_n10_d5,1,ok,NonSymbolic(RandomForestRegressor),0.077578,0.749581,False,1.0,2000.0,3.2419,0.254
+AI_Feynman,A03,robust_n10_d5,1,unsupported,,,,,,,,
+COSMOS,A03,robust_n10_d5,1,ok,sin(x),0.058082,0.0,True,1.0,2.0,33.2218,2.01
+PySR,A03,robust_n10_d5,2,ok,sin(x),0.068907,0.0,True,1.0,2.0,2.4775,0.218
+PolyLasso,A03,robust_n10_d5,2,ok,LassoPoly3(39 terms),0.117973,29.144984,False,0.2857,39.0,1.795,0.497
+RandomForest,A03,robust_n10_d5,2,ok,NonSymbolic(RandomForestRegressor),0.092688,0.742136,False,1.0,2000.0,3.722,0.253
+AI_Feynman,A03,robust_n10_d5,2,unsupported,,,,,,,,
+COSMOS,A03,robust_n10_d5,2,ok,sin(x),0.060913,0.0,True,1.0,2.0,45.9589,2.946
+PySR,A03,robust_n10_d5,3,ok,sin(x),0.070179,0.0,True,1.0,2.0,2.1063,0.222
+PolyLasso,A03,robust_n10_d5,3,ok,LassoPoly3(29 terms),0.100852,31.295711,False,0.2857,29.0,1.0861,0.493
+RandomForest,A03,robust_n10_d5,3,ok,NonSymbolic(RandomForestRegressor),0.08574,0.762351,False,1.0,2000.0,2.6245,0.255
+AI_Feynman,A03,robust_n10_d5,3,unsupported,,,,,,,,
+COSMOS,A03,robust_n10_d5,3,ok,sin(x),0.081554,0.0,True,0.6667,2.0,26.1039,1.826
+PySR,A03,robust_n10_d5,4,ok,sin(x),0.081824,0.0,True,1.0,2.0,2.1604,0.271
+PolyLasso,A03,robust_n10_d5,4,ok,LassoPoly3(26 terms),0.110465,29.704963,False,0.2857,26.0,1.0664,0.498
+RandomForest,A03,robust_n10_d5,4,ok,NonSymbolic(RandomForestRegressor),0.086092,0.729595,False,1.0,2000.0,2.7027,0.249
+AI_Feynman,A03,robust_n10_d5,4,unsupported,,,,,,,,
+COSMOS,A03,robust_n10_d5,4,ok,sin(x),0.084119,0.0,True,1.0,2.0,25.1955,1.885
+PySR,A04,clean,0,ok,exp(x*(-0.50000006)),0.0,0.0,True,1.0,4.0,12.7616,0.474
+PolyLasso,A04,clean,0,ok,LassoPoly3(4 terms),0.005861,0.361924,False,1.0,4.0,1.1178,0.205
+RandomForest,A04,clean,0,ok,NonSymbolic(RandomForestRegressor),0.002364,0.138079,False,1.0,2000.0,2.7508,0.249
+AI_Feynman,A04,clean,0,unsupported,,,,,,,,
+COSMOS,A04,clean,0,ok,exp(-0.50000465*x),3e-06,2e-06,True,1.0,4.0,20.4875,1.804
+PySR,A04,clean,1,ok,-0.6065304*x*(-x + x - 3.4959322e-7) + exp(x*(-0.5000005)),0.0,1e-06,True,1.0,8.0,3.1677,0.411
+PolyLasso,A04,clean,1,ok,LassoPoly3(3 terms),0.006824,0.38101,False,1.0,3.0,1.0349,0.199
+RandomForest,A04,clean,1,ok,NonSymbolic(RandomForestRegressor),0.004047,0.142165,False,1.0,2000.0,2.6689,0.236
+AI_Feynman,A04,clean,1,unsupported,,,,,,,,
+COSMOS,A04,clean,1,ok,exp(-0.50000054*x),0.0,0.0,True,1.0,4.0,6.3092,0.866
+PySR,A04,clean,2,ok,exp(x*(-0.5)),0.0,0.0,True,1.0,4.0,1.4683,0.201
+PolyLasso,A04,clean,2,ok,LassoPoly3(4 terms),0.007302,0.43864,False,1.0,4.0,0.9887,0.203
+RandomForest,A04,clean,2,ok,NonSymbolic(RandomForestRegressor),0.002882,0.14886,False,1.0,2000.0,2.6921,0.25
+AI_Feynman,A04,clean,2,unsupported,,,,,,,,
+COSMOS,A04,clean,2,ok,exp(-0.50000036*x),0.0,0.0,True,1.0,4.0,7.0424,0.861
+PySR,A04,clean,3,ok,(x - 1*(-4.4224797e-9))*exp(x*(-0.50000006))/x,0.0,0.0,True,1.0,11.0,3.6022,0.589
+PolyLasso,A04,clean,3,ok,LassoPoly3(3 terms),0.004129,0.369616,False,1.0,3.0,1.0244,0.202
+RandomForest,A04,clean,3,ok,NonSymbolic(RandomForestRegressor),0.002848,0.135993,False,1.0,2000.0,2.6608,0.251
+AI_Feynman,A04,clean,3,unsupported,,,,,,,,
+COSMOS,A04,clean,3,ok,exp(-0.5000001*x),0.0,0.0,True,1.0,4.0,7.0765,0.745
+PySR,A04,clean,4,ok,exp(x/(-2.000005)),1e-06,1e-06,True,1.0,4.0,2.1574,0.31
+PolyLasso,A04,clean,4,ok,LassoPoly3(4 terms),0.005129,0.354414,False,1.0,4.0,1.0315,0.205
+RandomForest,A04,clean,4,ok,NonSymbolic(RandomForestRegressor),0.005108,0.135281,False,1.0,2000.0,2.714,0.235
+AI_Feynman,A04,clean,4,unsupported,,,,,,,,
+COSMOS,A04,clean,4,ok,exp(-0.5000002*x),0.0,0.0,True,1.0,4.0,16.625,1.705
+PySR,A04,robust_n10_d5,0,ok,exp(x/(-1.9916713)),0.02883,0.000966,False,1.0,4.0,2.4624,0.289
+PolyLasso,A04,robust_n10_d5,0,ok,LassoPoly3(33 terms),0.031319,0.865244,False,0.2857,33.0,1.0285,0.478
+RandomForest,A04,robust_n10_d5,0,ok,NonSymbolic(RandomForestRegressor),0.031869,0.126173,False,1.0,2000.0,2.7228,0.236
+AI_Feynman,A04,robust_n10_d5,0,unsupported,,,,,,,,
+COSMOS,A04,robust_n10_d5,0,ok,exp(-0.502430305631369*x),0.021327,0.001122,False,1.0,4.0,24.1536,2.17
+PySR,A04,robust_n10_d5,1,ok,exp(x/(-2.0019712)),0.016729,0.00023,False,1.0,4.0,2.5044,0.307
+PolyLasso,A04,robust_n10_d5,1,ok,LassoPoly3(33 terms),0.025077,0.921826,False,0.2857,33.0,1.1206,0.499
+RandomForest,A04,robust_n10_d5,1,ok,NonSymbolic(RandomForestRegressor),0.020945,0.143563,False,1.0,2000.0,2.8459,0.241
+AI_Feynman,A04,robust_n10_d5,1,unsupported,,,,,,,,
+COSMOS,A04,robust_n10_d5,1,ok,0.508491300000000,0.217865,0.406856,False,1.0,1.0,20.1443,1.742
+PySR,A04,robust_n10_d5,2,ok,exp(x/(-1.990941)),0.021901,0.000986,False,1.0,4.0,3.018,0.347
+PolyLasso,A04,robust_n10_d5,2,ok,LassoPoly3(23 terms),0.031142,0.892033,False,0.2857,23.0,1.2922,0.497
+RandomForest,A04,robust_n10_d5,2,ok,NonSymbolic(RandomForestRegressor),0.027791,0.147732,False,1.0,2000.0,2.9744,0.254
+AI_Feynman,A04,robust_n10_d5,2,unsupported,,,,,,,,
+COSMOS,A04,robust_n10_d5,2,ok,exp(-0.5000499799955*x),0.019545,2.2e-05,True,1.0,4.0,10.8443,1.233
+PySR,A04,robust_n10_d5,3,ok,exp(x*(-0.49702248)),0.019872,0.00135,False,1.0,4.0,2.5527,0.314
+PolyLasso,A04,robust_n10_d5,3,ok,LassoPoly3(19 terms),0.028505,0.88997,False,0.2857,19.0,1.1414,0.484
+RandomForest,A04,robust_n10_d5,3,ok,NonSymbolic(RandomForestRegressor),0.023803,0.154671,False,1.0,2000.0,2.9201,0.241
+AI_Feynman,A04,robust_n10_d5,3,unsupported,,,,,,,,
+COSMOS,A04,robust_n10_d5,3,ok,exp(-0.50982434*x),0.024594,0.004336,False,1.0,4.0,16.3945,1.655
+PySR,A04,robust_n10_d5,4,ok,exp(x*(-0.5016614)),0.0241,0.000744,False,1.0,4.0,2.2018,0.314
+PolyLasso,A04,robust_n10_d5,4,ok,LassoPoly3(26 terms),0.028434,0.829683,False,0.2857,26.0,0.8985,0.499
+RandomForest,A04,robust_n10_d5,4,ok,NonSymbolic(RandomForestRegressor),0.030263,0.130551,False,1.0,2000.0,2.0203,0.242
+AI_Feynman,A04,robust_n10_d5,4,unsupported,,,,,,,,
+COSMOS,A04,robust_n10_d5,4,ok,exp(-0.5026657*x),0.024768,0.001191,False,1.0,4.0,37.446,2.708
+PySR,A06,clean,0,ok,x1**2 + x2 + x2,0.0,0.0,True,1.0,7.0,1.7443,0.208
+PolyLasso,A06,clean,0,ok,LassoPoly3(3 terms),0.025009,0.257801,False,1.0,3.0,1.897,0.217
+RandomForest,A06,clean,0,ok,NonSymbolic(RandomForestRegressor),0.543817,31.125625,False,1.0,2000.0,4.2099,0.25
+AI_Feynman,A06,clean,0,unsupported,,,,,,,,
+COSMOS,A06,clean,0,ok,2*x2 + square(x1),0.0,0.0,True,1.0,6.0,13.8152,0.796
+PySR,A06,clean,1,ok,x1**2 + x2 + x2,0.0,0.0,True,1.0,7.0,2.2335,0.225
+PolyLasso,A06,clean,1,ok,LassoPoly3(3 terms),0.024356,0.237015,False,1.0,3.0,1.0424,0.218
+RandomForest,A06,clean,1,ok,NonSymbolic(RandomForestRegressor),0.841085,32.38399,False,1.0,2000.0,2.7465,0.246
+AI_Feynman,A06,clean,1,unsupported,,,,,,,,
+COSMOS,A06,clean,1,ok,2*x2 + square(x1),0.0,0.0,True,1.0,6.0,8.8328,0.801
+PySR,A06,clean,2,ok,x1**2 + x2 + x2,0.0,0.0,True,1.0,7.0,1.564,0.197
+PolyLasso,A06,clean,2,ok,LassoPoly3(3 terms),0.025632,0.219673,False,1.0,3.0,1.1141,0.222
+RandomForest,A06,clean,2,ok,NonSymbolic(RandomForestRegressor),0.8089,30.963226,False,1.0,2000.0,4.0022,0.25
+AI_Feynman,A06,clean,2,unsupported,,,,,,,,
+COSMOS,A06,clean,2,ok,2*x2 + square(x1),0.0,0.0,True,1.0,6.0,7.5157,0.63
+PySR,A06,clean,3,ok,x1**2 + x2 + x2,0.0,0.0,True,1.0,7.0,1.6959,0.205
+PolyLasso,A06,clean,3,ok,LassoPoly3(3 terms),0.021136,0.222232,False,1.0,3.0,1.0501,0.218
+RandomForest,A06,clean,3,ok,NonSymbolic(RandomForestRegressor),0.51179,32.11642,False,1.0,2000.0,3.2294,0.234
+AI_Feynman,A06,clean,3,unsupported,,,,,,,,
+COSMOS,A06,clean,3,ok,2*x2 + square(x1),0.0,0.0,True,1.0,6.0,14.0174,0.861
+PySR,A06,clean,4,ok,x1**2 + x2 + x2,0.0,0.0,True,1.0,7.0,1.8411,0.213
+PolyLasso,A06,clean,4,ok,LassoPoly3(3 terms),0.02037,0.230853,False,1.0,3.0,2.2394,0.219
+RandomForest,A06,clean,4,ok,NonSymbolic(RandomForestRegressor),0.515222,31.412448,False,1.0,2000.0,2.9779,0.251
+AI_Feynman,A06,clean,4,unsupported,,,,,,,,
+COSMOS,A06,clean,4,ok,2*x2 + square(x1),0.0,0.0,True,1.0,6.0,10.6179,0.722
+PySR,A06,robust_n10_d5,0,ok,x1**2 - (-1.9812564)*x2,0.392854,0.104675,False,1.0,7.0,2.0869,0.313
+PolyLasso,A06,robust_n10_d5,0,ok,LassoPoly3(26 terms),0.434221,0.61775,False,0.4444,26.0,0.7191,0.553
+RandomForest,A06,robust_n10_d5,0,ok,NonSymbolic(RandomForestRegressor),0.921017,32.751491,False,1.0,2000.0,2.9649,0.244
+AI_Feynman,A06,robust_n10_d5,0,unsupported,,,,,,,,
+COSMOS,A06,robust_n10_d5,0,ok,x2 + square(x1),1.60961,5.584559,False,0.5714,4.0,9.815,1.037
+PySR,A06,robust_n10_d5,1,ok,x1**2 + x2 + x2,0.447175,0.0,True,1.0,7.0,0.4702,0.222
+PolyLasso,A06,robust_n10_d5,1,ok,LassoPoly3(14 terms),0.440368,0.812005,False,0.4444,14.0,0.1664,0.555
+RandomForest,A06,robust_n10_d5,1,ok,NonSymbolic(RandomForestRegressor),1.046467,32.416268,False,1.0,2000.0,0.9412,0.257
+AI_Feynman,A06,robust_n10_d5,1,unsupported,,,,,,,,
+COSMOS,A06,robust_n10_d5,1,ok,x2 + square(x1),1.95465,5.543009,False,0.8,4.0,10.2762,1.064
+PySR,A06,robust_n10_d5,2,ok,x1**2 + x2 + x2,0.533031,0.0,True,1.0,7.0,1.5729,0.249
+PolyLasso,A06,robust_n10_d5,2,ok,LassoPoly3(10 terms),0.563849,1.235015,False,0.4444,10.0,0.5008,0.558
+RandomForest,A06,robust_n10_d5,2,ok,NonSymbolic(RandomForestRegressor),1.417419,33.565474,False,1.0,2000.0,2.8012,0.257
+AI_Feynman,A06,robust_n10_d5,2,unsupported,,,,,,,,
+COSMOS,A06,robust_n10_d5,2,ok,x2 + square(x1),1.80339,5.615211,False,1.0,4.0,14.9199,1.446
+PySR,A06,robust_n10_d5,3,ok,x1**2 + x2/0.50559,0.47586,0.123917,False,1.0,7.0,1.622,0.259
+PolyLasso,A06,robust_n10_d5,3,ok,LassoPoly3(31 terms),0.540294,0.566635,False,0.4444,31.0,0.5466,0.553
+RandomForest,A06,robust_n10_d5,3,ok,NonSymbolic(RandomForestRegressor),1.056826,31.967753,False,1.0,2000.0,2.8491,0.256
+AI_Feynman,A06,robust_n10_d5,3,unsupported,,,,,,,,
+COSMOS,A06,robust_n10_d5,3,ok,2*x2 + square(x1),0.457123,0.0,True,0.8,6.0,9.6331,0.809
+PySR,A06,robust_n10_d5,4,ok,x1**2 + x2*2.0194786,0.408304,0.111686,False,1.0,7.0,1.6407,0.294
+PolyLasso,A06,robust_n10_d5,4,ok,LassoPoly3(17 terms),0.413438,0.241238,False,0.4444,17.0,0.5373,0.564
+RandomForest,A06,robust_n10_d5,4,ok,NonSymbolic(RandomForestRegressor),1.116262,31.42034,False,1.0,2000.0,2.8301,0.245
+AI_Feynman,A06,robust_n10_d5,4,unsupported,,,,,,,,
+COSMOS,A06,robust_n10_d5,4,ok,x2 + square(x1),1.712988,5.733763,False,0.8,4.0,15.9211,1.303
+PySR,A07,clean,0,ok,x**2 - (-0.5)*sin(x),0.0,0.0,True,1.0,8.0,8.3157,0.191
+PolyLasso,A07,clean,0,ok,LassoPoly3(4 terms),0.033795,6.169125,False,1.0,4.0,0.247,0.205
+RandomForest,A07,clean,0,ok,NonSymbolic(RandomForestRegressor),0.055313,23.344563,False,1.0,2000.0,0.6507,0.249
+AI_Feynman,A07,clean,0,unsupported,,,,,,,,
+COSMOS,A07,clean,0,ok,square(x),0.356683,0.354449,False,1.0,2.0,5.9048,1.255
+PySR,A07,clean,1,ok,x**2 + sin(x)*0.5,0.0,0.0,True,1.0,8.0,0.7809,0.21
+PolyLasso,A07,clean,1,ok,LassoPoly3(4 terms),0.030146,6.806642,False,1.0,4.0,0.2555,0.202
+RandomForest,A07,clean,1,ok,NonSymbolic(RandomForestRegressor),0.104089,24.293683,False,1.0,2000.0,0.7413,0.25
+AI_Feynman,A07,clean,1,unsupported,,,,,,,,
+COSMOS,A07,clean,1,ok,square(x) + 0.50000006*sin(x),0.0,0.0,True,1.0,7.0,5.2915,1.126
+PySR,A07,clean,2,ok,-(-1.0)*x*x + sin(x)*0.5,0.0,0.0,True,1.0,10.0,0.6955,0.186
+PolyLasso,A07,clean,2,ok,LassoPoly3(4 terms),0.033017,7.156963,False,1.0,4.0,0.2294,0.199
+RandomForest,A07,clean,2,ok,NonSymbolic(RandomForestRegressor),0.072356,25.590559,False,1.0,2000.0,0.6596,0.247
+AI_Feynman,A07,clean,2,unsupported,,,,,,,,
+COSMOS,A07,clean,2,ok,square(x),0.345651,0.334946,False,1.0,2.0,4.8096,1.181
+PySR,A07,clean,3,ok,x**2 + sin(x)*0.49999997,0.0,0.0,True,1.0,8.0,0.5184,0.237
+PolyLasso,A07,clean,3,ok,LassoPoly3(4 terms),0.029736,6.431194,False,1.0,4.0,0.2553,0.201
+RandomForest,A07,clean,3,ok,NonSymbolic(RandomForestRegressor),0.064513,23.099332,False,1.0,2000.0,0.6725,0.24
+AI_Feynman,A07,clean,3,unsupported,,,,,,,,
+COSMOS,A07,clean,3,ok,square(x),0.350505,0.361894,False,1.0,2.0,6.2375,1.573
+PySR,A07,clean,4,ok,x*x - (-0.5)*sin(x) + 2.2371758e-8,0.0,0.0,True,1.0,9.0,0.7758,0.266
+PolyLasso,A07,clean,4,ok,LassoPoly3(4 terms),0.033663,6.012781,False,1.0,4.0,0.2985,0.203
+RandomForest,A07,clean,4,ok,NonSymbolic(RandomForestRegressor),0.117315,23.036993,False,1.0,2000.0,0.6532,0.25
+AI_Feynman,A07,clean,4,unsupported,,,,,,,,
+COSMOS,A07,clean,4,ok,square(x),0.3547,0.346836,False,1.0,2.0,4.2804,1.108
+PySR,A07,robust_n10_d5,0,ok,x**2 + sin(x)*0.48973414 - 0.0117382,0.361917,0.00795,False,1.0,9.0,0.8921,0.397
+PolyLasso,A07,robust_n10_d5,0,ok,LassoPoly3(35 terms),0.360868,3.346936,False,0.2857,35.0,0.2886,0.478
+RandomForest,A07,robust_n10_d5,0,ok,NonSymbolic(RandomForestRegressor),0.414991,22.831262,False,1.0,2000.0,0.7123,0.249
+AI_Feynman,A07,robust_n10_d5,0,unsupported,,,,,,,,
+COSMOS,A07,robust_n10_d5,0,ok,square(x),0.49482,0.366783,False,0.6667,2.0,7.2424,1.672
+PySR,A07,robust_n10_d5,1,ok,x**2 + sin(x)/1.8922967,0.207452,0.021198,False,1.0,8.0,0.6823,0.253
+PolyLasso,A07,robust_n10_d5,1,ok,LassoPoly3(30 terms),0.242882,4.858727,False,0.2857,30.0,0.2842,0.503
+RandomForest,A07,robust_n10_d5,1,ok,NonSymbolic(RandomForestRegressor),0.276043,22.393207,False,1.0,2000.0,0.952,0.238
+AI_Feynman,A07,robust_n10_d5,1,unsupported,,,,,,,,
+COSMOS,A07,robust_n10_d5,1,ok,square(x),0.451328,0.372435,False,0.6667,2.0,14.3348,2.16
+PySR,A07,robust_n10_d5,2,ok,(x + 0.08069932)**2,0.344973,1.144758,False,1.0,5.0,1.5531,0.432
+PolyLasso,A07,robust_n10_d5,2,ok,LassoPoly3(29 terms),0.340527,3.882319,False,0.2857,29.0,0.5004,0.496
+RandomForest,A07,robust_n10_d5,2,ok,NonSymbolic(RandomForestRegressor),0.328393,24.544768,False,1.0,2000.0,1.2097,0.254
+AI_Feynman,A07,robust_n10_d5,2,unsupported,,,,,,,,
+COSMOS,A07,robust_n10_d5,2,ok,square(x),0.413027,0.347534,False,1.0,2.0,7.6905,1.362
+PySR,A07,robust_n10_d5,3,ok,x**2 + sin(x)*0.5282446,0.242533,0.02018,False,1.0,8.0,1.0399,0.265
+PolyLasso,A07,robust_n10_d5,3,ok,LassoPoly3(27 terms),0.257128,4.291735,False,0.2857,27.0,0.374,0.494
+RandomForest,A07,robust_n10_d5,3,ok,NonSymbolic(RandomForestRegressor),0.359596,24.705802,False,1.0,2000.0,1.0746,0.241
+AI_Feynman,A07,robust_n10_d5,3,unsupported,,,,,,,,
+COSMOS,A07,robust_n10_d5,3,ok,square(x),0.487911,0.357236,False,0.6667,2.0,12.6714,2.256
+PySR,A07,robust_n10_d5,4,ok,(-x - 0.08244906)**2,0.377474,1.159179,False,1.0,7.0,1.0995,0.447
+PolyLasso,A07,robust_n10_d5,4,ok,LassoPoly3(33 terms),0.325182,4.435462,False,0.2857,33.0,0.4574,0.499
+RandomForest,A07,robust_n10_d5,4,ok,NonSymbolic(RandomForestRegressor),0.393455,24.21897,False,1.0,2000.0,0.9528,0.254
+AI_Feynman,A07,robust_n10_d5,4,unsupported,,,,,,,,
+COSMOS,A07,robust_n10_d5,4,ok,square(x),0.520773,0.367852,False,1.0,2.0,12.4728,2.424
+PySR,FEYNMAN_KE,clean,0,ok,m*(0.46804316111424*v**2),0.594945,8.321249,False,1.0,6.0,0.7319,0.261
+PolyLasso,FEYNMAN_KE,clean,0,ok,LassoPoly3(2 terms),0.034441,0.655231,False,1.0,2.0,0.3101,0.212
+RandomForest,FEYNMAN_KE,clean,0,ok,NonSymbolic(RandomForestRegressor),0.543783,104.572355,False,1.0,2000.0,0.8724,0.234
+AI_Feynman,FEYNMAN_KE,clean,0,unsupported,,,,,,,,
+COSMOS,FEYNMAN_KE,clean,0,ok,square(v),3.833909,90.428738,False,1.0,2.0,2.875,0.725
+PySR,FEYNMAN_KE,clean,1,ok,m*0.5*v**2,0.0,0.0,True,1.0,6.0,0.6486,0.212
+PolyLasso,FEYNMAN_KE,clean,1,ok,LassoPoly3(2 terms),0.028909,0.621463,False,1.0,2.0,0.2243,0.218
+RandomForest,FEYNMAN_KE,clean,1,ok,NonSymbolic(RandomForestRegressor),0.800823,115.502467,False,1.0,2000.0,0.8542,0.246
+AI_Feynman,FEYNMAN_KE,clean,1,unsupported,,,,,,,,
+COSMOS,FEYNMAN_KE,clean,1,ok,0.50000000528159*m*square(v),0.0,1e-06,True,1.0,5.0,3.1397,0.885
+PySR,FEYNMAN_KE,clean,2,ok,m*v/0.6413229 + v*(v - 3.1158628),1.065486,52.44737,False,1.0,10.0,0.9766,0.324
+PolyLasso,FEYNMAN_KE,clean,2,ok,LassoPoly3(2 terms),0.035303,0.703124,False,1.0,2.0,0.3011,0.221
+RandomForest,FEYNMAN_KE,clean,2,ok,NonSymbolic(RandomForestRegressor),0.564782,112.985456,False,1.0,2000.0,0.8317,0.25
+AI_Feynman,FEYNMAN_KE,clean,2,unsupported,,,,,,,,
+COSMOS,FEYNMAN_KE,clean,2,ok,square(v),4.534537,96.035441,False,1.0,2.0,3.8697,0.99
+PySR,FEYNMAN_KE,clean,3,ok,m*0.5*v**2,0.0,0.0,True,1.0,6.0,0.4935,0.204
+PolyLasso,FEYNMAN_KE,clean,3,ok,LassoPoly3(2 terms),0.029102,0.683871,False,1.0,2.0,0.2943,0.22
+RandomForest,FEYNMAN_KE,clean,3,ok,NonSymbolic(RandomForestRegressor),0.549692,111.274796,False,1.0,2000.0,0.6609,0.249
+AI_Feynman,FEYNMAN_KE,clean,3,unsupported,,,,,,,,
+COSMOS,FEYNMAN_KE,clean,3,ok,square(v),2.63521,92.735369,False,1.0,2.0,2.867,0.824
+PySR,FEYNMAN_KE,clean,4,ok,m*v**2*0.5,0.0,0.0,True,1.0,6.0,0.6571,0.251
+PolyLasso,FEYNMAN_KE,clean,4,ok,LassoPoly3(2 terms),0.03574,0.718269,False,1.0,2.0,0.3967,0.228
+RandomForest,FEYNMAN_KE,clean,4,ok,NonSymbolic(RandomForestRegressor),0.71557,106.266238,False,1.0,2000.0,0.7295,0.25
+AI_Feynman,FEYNMAN_KE,clean,4,unsupported,,,,,,,,
+COSMOS,FEYNMAN_KE,clean,4,ok,square(v),3.888418,92.241232,False,1.0,2.0,3.1891,1.054
+PySR,FEYNMAN_KE,robust_n10_d5,0,ok,v**2/((1.9884155/m)),0.626206,0.778336,False,1.0,6.0,0.8482,0.285
+PolyLasso,FEYNMAN_KE,robust_n10_d5,0,ok,LassoPoly3(45 terms),0.82011,3.176795,False,0.4444,45.0,0.2416,0.554
+RandomForest,FEYNMAN_KE,robust_n10_d5,0,ok,NonSymbolic(RandomForestRegressor),1.332184,109.534976,False,1.0,2000.0,0.6547,0.255
+AI_Feynman,FEYNMAN_KE,robust_n10_d5,0,unsupported,,,,,,,,
+COSMOS,FEYNMAN_KE,robust_n10_d5,0,ok,0.502363797494541*m*v**2,0.638319,0.631593,False,1.0,6.0,3.4038,1.675
+PySR,FEYNMAN_KE,robust_n10_d5,1,ok,m*(0.498966573040436*v**2),0.647658,0.272545,False,1.0,6.0,0.3804,0.268
+PolyLasso,FEYNMAN_KE,robust_n10_d5,1,ok,LassoPoly3(12 terms),0.652128,2.862431,False,0.4444,12.0,0.1161,0.555
+RandomForest,FEYNMAN_KE,robust_n10_d5,1,ok,NonSymbolic(RandomForestRegressor),1.541489,110.146921,False,1.0,2000.0,0.5721,0.243
+AI_Feynman,FEYNMAN_KE,robust_n10_d5,1,unsupported,,,,,,,,
+COSMOS,FEYNMAN_KE,robust_n10_d5,1,ok,square(v),3.344184,90.810755,False,1.0,2.0,3.4185,1.632
+PySR,FEYNMAN_KE,robust_n10_d5,2,ok,m*v*0.4969016*v,0.747973,0.858611,False,1.0,6.0,0.3819,0.264
+PolyLasso,FEYNMAN_KE,robust_n10_d5,2,ok,LassoPoly3(9 terms),0.766102,3.444888,False,0.5,9.0,0.1088,0.559
+RandomForest,FEYNMAN_KE,robust_n10_d5,2,ok,NonSymbolic(RandomForestRegressor),1.085778,115.257642,False,1.0,2000.0,0.5056,0.244
+AI_Feynman,FEYNMAN_KE,robust_n10_d5,2,unsupported,,,,,,,,
+COSMOS,FEYNMAN_KE,robust_n10_d5,2,ok,0.4972053*m*square(v),0.668508,0.774451,False,0.6667,5.0,3.7625,1.379
+PySR,FEYNMAN_KE,robust_n10_d5,3,ok,v*v*0.49341422*m,0.680033,1.709926,False,1.0,6.0,0.3698,0.257
+PolyLasso,FEYNMAN_KE,robust_n10_d5,3,ok,LassoPoly3(5 terms),0.673292,1.426375,False,0.5714,5.0,0.1084,0.554
+RandomForest,FEYNMAN_KE,robust_n10_d5,3,ok,NonSymbolic(RandomForestRegressor),1.353109,109.307361,False,1.0,2000.0,0.5506,0.238
+AI_Feynman,FEYNMAN_KE,robust_n10_d5,3,unsupported,,,,,,,,
+COSMOS,FEYNMAN_KE,robust_n10_d5,3,ok,square(v),3.543696,88.186601,False,0.8,2.0,2.9935,1.428
+PySR,FEYNMAN_KE,robust_n10_d5,4,ok,v*v*m*0.5019761,0.671886,0.557228,False,1.0,6.0,0.4687,0.241
+PolyLasso,FEYNMAN_KE,robust_n10_d5,4,ok,LassoPoly3(10 terms),0.691173,1.14724,False,0.4444,10.0,0.1118,0.565
+RandomForest,FEYNMAN_KE,robust_n10_d5,4,ok,NonSymbolic(RandomForestRegressor),1.115302,115.277294,False,1.0,2000.0,0.5866,0.245
+AI_Feynman,FEYNMAN_KE,robust_n10_d5,4,unsupported,,,,,,,,
+COSMOS,FEYNMAN_KE,robust_n10_d5,4,ok,square(v),3.365087,97.393497,False,0.8,2.0,2.9332,1.154

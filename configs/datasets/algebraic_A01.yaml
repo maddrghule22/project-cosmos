@@ -1,0 +1,27 @@
+dataset:
+  id: A01
+  type: algebraic
+  equation: "3*x + 5"
+  variables:
+    - x
+
+sampling:
+  method: uniform
+  sample_count: 1000
+  ranges:
+    x: [-5.0, 5.0]
+
+noise:
+  type: gaussian
+  level: 0.05
+  apply_to: target
+
+missing:
+  type: random
+  fraction: 0.0
+
+irrelevant_variables:
+  count: 2
+
+reproducibility:
+  seed: 42

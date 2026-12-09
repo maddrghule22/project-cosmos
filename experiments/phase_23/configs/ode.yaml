@@ -1,0 +1,5 @@
+track: ode
+benchmarks: [O01, O03, O04, O05]
+seeds: [0, 1, 2, 3, 4]
+threshold: 0.1
+degree: 2

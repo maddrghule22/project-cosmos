@@ -1,0 +1,15 @@
+dataset_id,track,completeness,coverage,noise_quality,sampling,metadata,reproducibility,consistency,overall_Q,readiness
+A01,algebraic,1.0,0.95,1.0,1.0,1.0,1.0,1.0,0.99,High readiness
+A02,algebraic,1.0,0.95,1.0,1.0,1.0,1.0,1.0,0.99,High readiness
+A03,algebraic,1.0,0.95,1.0,1.0,1.0,1.0,1.0,0.99,High readiness
+A04,algebraic,1.0,0.95,1.0,1.0,1.0,1.0,1.0,0.99,High readiness
+A05,algebraic,1.0,0.95,1.0,1.0,1.0,1.0,1.0,0.99,High readiness
+A06,algebraic,1.0,0.95,1.0,1.0,1.0,1.0,1.0,0.99,High readiness
+A07,algebraic,1.0,0.95,1.0,1.0,1.0,1.0,1.0,0.99,High readiness
+A08,algebraic,1.0,0.95,1.0,1.0,1.0,1.0,1.0,0.99,High readiness
+O01,ode,1.0,0.92,1.0,1.0,1.0,1.0,1.0,0.984,High readiness
+O02,ode,1.0,0.92,1.0,1.0,1.0,1.0,1.0,0.984,High readiness
+O03,ode,1.0,0.92,1.0,1.0,1.0,1.0,1.0,0.984,High readiness
+O04,ode,1.0,0.92,1.0,1.0,1.0,1.0,1.0,0.984,High readiness
+O05,ode,1.0,0.92,1.0,1.0,1.0,1.0,1.0,0.984,High readiness
+O06,ode,1.0,0.92,1.0,1.0,1.0,1.0,1.0,0.984,High readiness

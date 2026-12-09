@@ -1,0 +1,13 @@
+experiment:
+  name: phase_14_noise_robustness
+  noise_levels: [0.0, 0.01, 0.05, 0.10, 0.20, 0.30]
+  noise_models: [gaussian, uniform, relative_gaussian]
+  seeds: [0, 1, 2, 3, 4]
+  algebraic_benchmarks: [A01, A02, A03, A04, A05, A07]
+  ode_benchmarks: [O01, O03, O04, O05]
+  input_noise_matrix:
+    - {id: N-X01, x_noise: 0.00, y_noise: 0.10}
+    - {id: N-X02, x_noise: 0.01, y_noise: 0.00}
+    - {id: N-X03, x_noise: 0.05, y_noise: 0.00}
+    - {id: N-X04, x_noise: 0.05, y_noise: 0.05}
+    - {id: N-X05, x_noise: 0.10, y_noise: 0.10}

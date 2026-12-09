@@ -1,0 +1,12 @@
+{
+  "dataset_id": "A08",
+  "name": "Square Root Domain-Restricted",
+  "equation": "y = sqrt(x + 3)",
+  "sympy_expression": "sqrt(x + 3)",
+  "variables": [
+    "x"
+  ],
+  "constants": {
+    "c": 3.0
+  }
+}

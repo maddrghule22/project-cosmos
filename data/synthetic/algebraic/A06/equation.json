@@ -1,0 +1,13 @@
+{
+  "dataset_id": "A06",
+  "name": "Multivariable Polynomial",
+  "equation": "y = x1**2 + 2*x2",
+  "sympy_expression": "x1**2 + 2*x2",
+  "variables": [
+    "x1",
+    "x2"
+  ],
+  "constants": {
+    "c": 2.0
+  }
+}

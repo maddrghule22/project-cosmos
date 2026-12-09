@@ -1,0 +1,7 @@
+dataset_id: A08
+sample_count: 500
+noise_level: 0.0
+missing_rate: 0.0
+n_dummy_vars: 0
+seed: 42
+use_ood_domain: false

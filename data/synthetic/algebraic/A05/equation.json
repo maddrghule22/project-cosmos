@@ -1,0 +1,12 @@
+{
+  "dataset_id": "A05",
+  "name": "Rational Function",
+  "equation": "y = 1 / (x + 2)",
+  "sympy_expression": "1/(x + 2)",
+  "variables": [
+    "x"
+  ],
+  "constants": {
+    "c": 2.0
+  }
+}

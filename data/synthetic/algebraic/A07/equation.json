@@ -1,0 +1,12 @@
+{
+  "dataset_id": "A07",
+  "name": "Mixed Polynomial-Trigonometric",
+  "equation": "y = x**2 + 0.5*sin(x)",
+  "sympy_expression": "x**2 + 0.5*sin(x)",
+  "variables": [
+    "x"
+  ],
+  "constants": {
+    "a": 0.5
+  }
+}

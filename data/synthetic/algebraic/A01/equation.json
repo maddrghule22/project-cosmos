@@ -1,0 +1,13 @@
+{
+  "dataset_id": "A01",
+  "name": "Linear",
+  "equation": "y = 3*x + 5",
+  "sympy_expression": "3*x + 5",
+  "variables": [
+    "x"
+  ],
+  "constants": {
+    "a": 3.0,
+    "b": 5.0
+  }
+}

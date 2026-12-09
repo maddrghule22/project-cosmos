@@ -1,0 +1,19 @@
+search_spaces:
+  S01_arithmetic:
+    binary: ["+", "-", "*", "/"]
+    unary: []
+  S02_polynomial:
+    binary: ["+", "-", "*", "/"]
+    unary: ["square"]
+  S03_trigonometric:
+    binary: ["+", "-", "*", "/"]
+    unary: ["sin", "cos"]
+  S04_exponential:
+    binary: ["+", "-", "*", "/"]
+    unary: ["exp"]
+  S05_radical:
+    binary: ["+", "-", "*", "/"]
+    unary: ["sqrt"]
+  S06_all:
+    binary: ["+", "-", "*", "/"]
+    unary: ["square", "sin", "cos", "exp", "log", "sqrt"]

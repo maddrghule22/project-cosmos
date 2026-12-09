@@ -1,0 +1,14 @@
+{
+  "dataset_id": "O02",
+  "name": "Exponential Growth",
+  "original_equation": "dx/dt = k*x",
+  "first_order_form": "dx/dt = 0.2*x",
+  "state_variables": [
+    "x"
+  ],
+  "units": {
+    "t": "s",
+    "x": "dimensionless",
+    "k": "1/s"
+  }
+}

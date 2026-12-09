@@ -1,0 +1,8 @@
+config,n_valid,n_invalid,false_acceptance_rate,false_rejection_rate,validation_accuracy,mean_overhead_ms
+B0_baseline,4,6,1.0,0.0,0.4,0.0
+B1_dimensional,4,6,0.3333,0.0,0.8,0.979
+B2_constraints,4,6,0.8333,0.0,0.5,0.009
+B3_conservation,4,6,0.8333,0.0,0.5,0.006
+B4_stability,4,6,1.0,0.0,0.4,2.47
+B5_domain,4,6,0.8333,0.0,0.5,6.482
+B6_combined,4,6,0.0,0.0,1.0,8.152

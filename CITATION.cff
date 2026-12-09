@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use PROJECT COSMOS in your research, please cite it using this metadata."
+title: "PROJECT COSMOS: Reliability-Aware Scientific Equation Discovery from Noisy and Incomplete Observations"
+version: 1.0.0
+date-released: 2026-12-08
+license: MIT
+authors:
+  - name: "PROJECT COSMOS Research Team"
+keywords:
+  - symbolic regression
+  - equation discovery
+  - ordinary differential equations
+  - physics-informed validation
+  - out-of-distribution generalization

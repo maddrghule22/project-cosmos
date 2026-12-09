@@ -1,0 +1,5 @@
+algorithm,n,rmse_mean,ood_rmse_median,recovery_rate,var_f1_mean,complexity_mean,runtime_mean,peak_mem_mean
+COSMOS,70,0.8809,0.0028,0.4714285714285714,0.9344,3.9286,12.0937,1.3573
+PolyLasso,70,0.2323,0.819,0.0,0.6772,11.5143,0.8008,0.3599
+PySR,70,0.2286,0.0,0.5714285714285714,1.0,5.9571,2.2757,0.3056
+RandomForest,70,0.43,23.7818,0.0,1.0,2000.0,2.1416,0.2469

@@ -1,0 +1,5 @@
+source_id,name,track,dataset_count,license,url,paper_reference,cosmos_role
+EXT01,SRSD-Feynman,algebraic,240 (120 + 120 dummy),MIT,https://github.com/omron-sinicx/srsd-benchmark,"Matsubara et al., DMLR 2024",Primary external algebraic & dummy-variable benchmark
+EXT02,AI Feynman Database,algebraic,100 (+ 20 bonus),MIT,https://ai-feynman.readthedocs.io/en/latest/,"Udrescu & Tegmark, Science Advances 2020",Secondary physics-law algebraic reference
+EXT03,PySINDy ODE Examples,ode,Multiple canonical systems,MIT,https://pysindy.readthedocs.io/en/stable/examples/,"Brunton et al., PNAS 2016; Kaptanoglu et al., JOSS 2022",Primary external ODE reference trajectories
+EXT04,SRBench,algebraic,252 (PMLB + synthetic),GPL-3.0,https://cavalab.org/srbench/,"La Cava et al., NeurIPS 2021",Secondary broad SR comparison benchmark (non-physics excluded from law recovery)

@@ -1,0 +1,241 @@
+algorithm,benchmark,condition,seed,status,equation,rmse,ood_rmse,structural_recovery,complexity,runtime_seconds,peak_memory_mb
+PySINDy,O01,clean,0,ok,-0.500 x0,5e-05,0.0002,True,1.0,0.1175,0.168
+SparsePolyODE,O01,clean,0,ok,SparsePolyODE(2 terms),0.030711,0.056348,True,2.0,0.031,0.062
+NeuralODE,O01,clean,0,unsupported,,,,,,,
+COSMOS,O01,clean,0,ok,dx/dt = -0.5000*x,2.9e-05,0.000117,True,1.0,8.0089,6.609
+PySINDy,O01,clean,1,ok,-0.500 x0,5e-05,0.0002,True,1.0,0.0563,0.135
+SparsePolyODE,O01,clean,1,ok,SparsePolyODE(2 terms),0.030711,0.056348,True,2.0,0.0172,0.063
+NeuralODE,O01,clean,1,unsupported,,,,,,,
+COSMOS,O01,clean,1,ok,dx/dt = -0.5000*x,2.9e-05,0.000117,True,1.0,0.5384,0.123
+PySINDy,O01,clean,2,ok,-0.500 x0,5e-05,0.0002,True,1.0,0.0631,0.108
+SparsePolyODE,O01,clean,2,ok,SparsePolyODE(2 terms),0.030711,0.056348,True,2.0,0.0339,0.062
+NeuralODE,O01,clean,2,unsupported,,,,,,,
+COSMOS,O01,clean,2,ok,dx/dt = -0.5000*x,2.9e-05,0.000117,True,1.0,0.5349,0.124
+PySINDy,O01,clean,3,ok,-0.500 x0,5e-05,0.0002,True,1.0,0.0571,0.107
+SparsePolyODE,O01,clean,3,ok,SparsePolyODE(2 terms),0.030711,0.056348,True,2.0,0.0281,0.062
+NeuralODE,O01,clean,3,unsupported,,,,,,,
+COSMOS,O01,clean,3,ok,dx/dt = -0.5000*x,2.9e-05,0.000117,True,1.0,0.5813,0.121
+PySINDy,O01,clean,4,ok,-0.500 x0,5e-05,0.0002,True,1.0,0.0369,0.107
+SparsePolyODE,O01,clean,4,ok,SparsePolyODE(2 terms),0.030711,0.056348,True,2.0,0.0232,0.061
+NeuralODE,O01,clean,4,unsupported,,,,,,,
+COSMOS,O01,clean,4,ok,dx/dt = -0.5000*x,2.9e-05,0.000117,True,1.0,0.5528,0.112
+PySINDy,O01,noise_5pct,0,ok,-0.504 x0,0.032204,0.016339,True,1.0,0.059,0.106
+SparsePolyODE,O01,noise_5pct,0,ok,SparsePolyODE(2 terms),0.053655,0.074632,True,2.0,0.0236,0.061
+NeuralODE,O01,noise_5pct,0,unsupported,,,,,,,
+COSMOS,O01,noise_5pct,0,ok,dx/dt = -0.4999*x,0.031423,0.000658,True,1.0,0.5183,0.116
+PySINDy,O01,noise_5pct,1,ok,-0.497 x0,0.033905,0.013199,True,1.0,0.0555,0.107
+SparsePolyODE,O01,noise_5pct,1,ok,SparsePolyODE(2 terms),0.03461,0.040034,True,2.0,0.0274,0.061
+NeuralODE,O01,noise_5pct,1,unsupported,,,,,,,
+COSMOS,O01,noise_5pct,1,ok,dx/dt = -0.5126*x,0.041972,0.055076,True,1.0,0.5353,0.115
+PySINDy,O01,noise_5pct,2,ok,-0.513 x0,0.036819,0.058862,True,1.0,0.0593,0.106
+SparsePolyODE,O01,noise_5pct,2,ok,SparsePolyODE(2 terms),0.081963,0.129027,True,2.0,0.024,0.061
+NeuralODE,O01,noise_5pct,2,unsupported,,,,,,,
+COSMOS,O01,noise_5pct,2,ok,dx/dt = -0.5100*x,0.034969,0.043792,True,1.0,0.4876,0.111
+PySINDy,O01,noise_5pct,3,ok, 0.129 1 + -0.619 x0,0.128504,0.340464,True,2.0,0.0525,0.112
+SparsePolyODE,O01,noise_5pct,3,ok,SparsePolyODE(2 terms),0.191293,0.260989,True,2.0,0.0275,0.061
+NeuralODE,O01,noise_5pct,3,unsupported,,,,,,,
+COSMOS,O01,noise_5pct,3,ok,dx/dt = -0.5208*x,0.047068,0.090029,True,1.0,0.5506,0.115
+PySINDy,O01,noise_5pct,4,ok,-0.493 x0,0.035657,0.032984,True,1.0,0.0432,0.106
+SparsePolyODE,O01,noise_5pct,4,ok,SparsePolyODE(2 terms),0.039296,0.113268,True,2.0,0.0121,0.061
+NeuralODE,O01,noise_5pct,4,unsupported,,,,,,,
+COSMOS,O01,noise_5pct,4,ok,dx/dt = -0.4986*x,0.037503,0.006137,True,1.0,0.4781,0.115
+PySINDy,O01,long_horizon,0,ok,-0.500 x0,5e-05,0.0002,True,1.0,0.0517,0.106
+SparsePolyODE,O01,long_horizon,0,ok,SparsePolyODE(2 terms),0.030711,0.056348,True,2.0,0.0294,0.061
+NeuralODE,O01,long_horizon,0,unsupported,,,,,,,
+COSMOS,O01,long_horizon,0,ok,dx/dt = -0.5000*x,2.9e-05,0.000117,True,1.0,0.4747,0.111
+PySINDy,O01,long_horizon,1,ok,-0.500 x0,5e-05,0.0002,True,1.0,0.0293,0.106
+SparsePolyODE,O01,long_horizon,1,ok,SparsePolyODE(2 terms),0.030711,0.056348,True,2.0,0.0119,0.061
+NeuralODE,O01,long_horizon,1,unsupported,,,,,,,
+COSMOS,O01,long_horizon,1,ok,dx/dt = -0.5000*x,2.9e-05,0.000117,True,1.0,0.3262,0.116
+PySINDy,O01,long_horizon,2,ok,-0.500 x0,5e-05,0.0002,True,1.0,0.0285,0.106
+SparsePolyODE,O01,long_horizon,2,ok,SparsePolyODE(2 terms),0.030711,0.056348,True,2.0,0.0147,0.061
+NeuralODE,O01,long_horizon,2,unsupported,,,,,,,
+COSMOS,O01,long_horizon,2,ok,dx/dt = -0.5000*x,2.9e-05,0.000117,True,1.0,0.3556,0.114
+PySINDy,O01,long_horizon,3,ok,-0.500 x0,5e-05,0.0002,True,1.0,0.0464,0.106
+SparsePolyODE,O01,long_horizon,3,ok,SparsePolyODE(2 terms),0.030711,0.056348,True,2.0,0.0232,0.061
+NeuralODE,O01,long_horizon,3,unsupported,,,,,,,
+COSMOS,O01,long_horizon,3,ok,dx/dt = -0.5000*x,2.9e-05,0.000117,True,1.0,0.3737,0.111
+PySINDy,O01,long_horizon,4,ok,-0.500 x0,5e-05,0.0002,True,1.0,0.0367,0.106
+SparsePolyODE,O01,long_horizon,4,ok,SparsePolyODE(2 terms),0.030711,0.056348,True,2.0,0.0184,0.061
+NeuralODE,O01,long_horizon,4,unsupported,,,,,,,
+COSMOS,O01,long_horizon,4,ok,dx/dt = -0.5000*x,2.9e-05,0.000117,True,1.0,0.4798,0.116
+PySINDy,O03,clean,0,ok, 0.999 x1; -3.996 x0,0.015541,0.014375,True,2.0,0.0458,0.207
+SparsePolyODE,O03,clean,0,ok,SparsePolyODE(2 terms),0.222071,0.204013,True,2.0,0.0237,0.124
+NeuralODE,O03,clean,0,unsupported,,,,,,,
+COSMOS,O03,clean,0,ok,dx/dt = 1.0005*v; dv/dt = -4.0022*x,0.011006,0.010116,True,2.0,3.3627,0.174
+PySINDy,O03,clean,1,ok, 0.999 x1; -3.996 x0,0.015541,0.014375,True,2.0,0.0672,0.207
+SparsePolyODE,O03,clean,1,ok,SparsePolyODE(2 terms),0.222071,0.204013,True,2.0,0.0191,0.124
+NeuralODE,O03,clean,1,unsupported,,,,,,,
+COSMOS,O03,clean,1,ok,dx/dt = 1.0005*v; dv/dt = -4.0022*x,0.011006,0.010116,True,2.0,3.2084,0.172
+PySINDy,O03,clean,2,ok, 0.999 x1; -3.996 x0,0.015541,0.014375,True,2.0,0.0482,0.207
+SparsePolyODE,O03,clean,2,ok,SparsePolyODE(2 terms),0.222071,0.204013,True,2.0,0.0208,0.124
+NeuralODE,O03,clean,2,unsupported,,,,,,,
+COSMOS,O03,clean,2,ok,dx/dt = 1.0005*v; dv/dt = -4.0022*x,0.011006,0.010116,True,2.0,2.9284,0.173
+PySINDy,O03,clean,3,ok, 0.999 x1; -3.996 x0,0.015541,0.014375,True,2.0,0.0655,0.207
+SparsePolyODE,O03,clean,3,ok,SparsePolyODE(2 terms),0.222071,0.204013,True,2.0,0.0229,0.124
+NeuralODE,O03,clean,3,unsupported,,,,,,,
+COSMOS,O03,clean,3,ok,dx/dt = 1.0005*v; dv/dt = -4.0022*x,0.011006,0.010116,True,2.0,3.1664,0.174
+PySINDy,O03,clean,4,ok, 0.999 x1; -3.996 x0,0.015541,0.014375,True,2.0,0.042,0.207
+SparsePolyODE,O03,clean,4,ok,SparsePolyODE(2 terms),0.222071,0.204013,True,2.0,0.0287,0.124
+NeuralODE,O03,clean,4,unsupported,,,,,,,
+COSMOS,O03,clean,4,ok,dx/dt = 1.0005*v; dv/dt = -4.0022*x,0.011006,0.010116,True,2.0,2.4855,0.172
+PySINDy,O03,noise_5pct,0,ok, 0.993 x1; -3.993 x0,0.227708,0.080199,True,2.0,0.0353,0.207
+SparsePolyODE,O03,noise_5pct,0,ok,SparsePolyODE(3 terms),0.384361,0.236006,True,3.0,0.017,0.124
+NeuralODE,O03,noise_5pct,0,unsupported,,,,,,,
+COSMOS,O03,noise_5pct,0,ok,dx/dt = 0.9907*v; dv/dt = -4.0188*x,0.19659,0.042559,True,2.0,1.7059,0.17
+PySINDy,O03,noise_5pct,1,ok, 1.003 x1; -3.993 x0,0.097981,0.01726,True,2.0,0.0525,0.207
+SparsePolyODE,O03,noise_5pct,1,ok,SparsePolyODE(2 terms),0.301541,0.225962,True,2.0,0.0145,0.124
+NeuralODE,O03,noise_5pct,1,unsupported,,,,,,,
+COSMOS,O03,noise_5pct,1,ok,dx/dt = 1.0002*v; dv/dt = -4.0202*x,0.097233,0.05027,True,2.0,3.1553,0.156
+PySINDy,O03,noise_5pct,2,ok,-0.443 1 +  0.988 x1 +  0.439 x0^2 +  0.110 x1^2; -3.975 x0,1.919146,0.920545,False,5.0,0.0774,0.216
+SparsePolyODE,O03,noise_5pct,2,ok,SparsePolyODE(3 terms),0.323296,0.287188,True,3.0,0.0268,0.124
+NeuralODE,O03,noise_5pct,2,unsupported,,,,,,,
+COSMOS,O03,noise_5pct,2,ok,dx/dt = 1.0001*v; dv/dt = -4.0458*x,0.152918,0.110128,True,2.0,3.0794,0.154
+PySINDy,O03,noise_5pct,3,ok, 0.996 x1; -0.699 1 + -4.014 x0 +  0.664 x0^2 +  0.176 x1^2,0.480395,0.210729,True,5.0,0.0591,0.216
+SparsePolyODE,O03,noise_5pct,3,ok,SparsePolyODE(4 terms),0.212079,0.200218,True,4.0,0.0259,0.124
+NeuralODE,O03,noise_5pct,3,unsupported,,,,,,,
+COSMOS,O03,noise_5pct,3,ok,dx/dt = 1.0084*v; dv/dt = -1.7566*1 + -3.9734*x + 1.7880*x^2 + 0.4338*v^2,1.732093,0.796893,True,5.0,1.645,0.171
+PySINDy,O03,noise_5pct,4,ok, 1.000 x1; -4.032 x0,0.143791,0.083816,True,2.0,0.0428,0.207
+SparsePolyODE,O03,noise_5pct,4,ok,SparsePolyODE(4 terms),0.231987,0.186883,True,4.0,0.0174,0.124
+NeuralODE,O03,noise_5pct,4,unsupported,,,,,,,
+COSMOS,O03,noise_5pct,4,ok,dx/dt = 1.0114*v; dv/dt = -3.9643*x,0.101449,0.022568,True,2.0,4.5431,0.173
+PySINDy,O03,long_horizon,0,ok, 0.999 x1; -3.996 x0,0.015541,0.023687,True,2.0,0.0739,0.207
+SparsePolyODE,O03,long_horizon,0,ok,SparsePolyODE(2 terms),0.222071,0.338138,True,2.0,0.0288,0.124
+NeuralODE,O03,long_horizon,0,unsupported,,,,,,,
+COSMOS,O03,long_horizon,0,ok,dx/dt = 1.0005*v; dv/dt = -4.0022*x,0.011006,0.016857,True,2.0,4.0556,0.194
+PySINDy,O03,long_horizon,1,ok, 0.999 x1; -3.996 x0,0.015541,0.023687,True,2.0,0.0434,0.207
+SparsePolyODE,O03,long_horizon,1,ok,SparsePolyODE(2 terms),0.222071,0.338138,True,2.0,0.0246,0.124
+NeuralODE,O03,long_horizon,1,unsupported,,,,,,,
+COSMOS,O03,long_horizon,1,ok,dx/dt = 1.0005*v; dv/dt = -4.0022*x,0.011006,0.016857,True,2.0,4.1194,0.194
+PySINDy,O03,long_horizon,2,ok, 0.999 x1; -3.996 x0,0.015541,0.023687,True,2.0,0.075,0.207
+SparsePolyODE,O03,long_horizon,2,ok,SparsePolyODE(2 terms),0.222071,0.338138,True,2.0,0.0323,0.124
+NeuralODE,O03,long_horizon,2,unsupported,,,,,,,
+COSMOS,O03,long_horizon,2,ok,dx/dt = 1.0005*v; dv/dt = -4.0022*x,0.011006,0.016857,True,2.0,3.7824,0.194
+PySINDy,O03,long_horizon,3,ok, 0.999 x1; -3.996 x0,0.015541,0.023687,True,2.0,0.0662,0.207
+SparsePolyODE,O03,long_horizon,3,ok,SparsePolyODE(2 terms),0.222071,0.338138,True,2.0,0.0223,0.124
+NeuralODE,O03,long_horizon,3,unsupported,,,,,,,
+COSMOS,O03,long_horizon,3,ok,dx/dt = 1.0005*v; dv/dt = -4.0022*x,0.011006,0.016857,True,2.0,3.8295,0.194
+PySINDy,O03,long_horizon,4,ok, 0.999 x1; -3.996 x0,0.015541,0.023687,True,2.0,0.0537,0.207
+SparsePolyODE,O03,long_horizon,4,ok,SparsePolyODE(2 terms),0.222071,0.338138,True,2.0,0.0208,0.124
+NeuralODE,O03,long_horizon,4,unsupported,,,,,,,
+COSMOS,O03,long_horizon,4,ok,dx/dt = 1.0005*v; dv/dt = -4.0022*x,0.011006,0.016857,True,2.0,4.474,0.194
+PySINDy,O04,clean,0,ok, 0.999 x1; -3.996 x0 + -0.399 x1,0.004084,0.003334,True,3.0,0.0675,0.207
+SparsePolyODE,O04,clean,0,ok,SparsePolyODE(3 terms),0.243454,0.191791,True,3.0,0.0324,0.124
+NeuralODE,O04,clean,0,unsupported,,,,,,,
+COSMOS,O04,clean,0,ok,dx/dt = 1.0005*v; dv/dt = -4.0021*x + -0.4004*v,0.002784,0.00219,True,3.0,2.6784,0.168
+PySINDy,O04,clean,1,ok, 0.999 x1; -3.996 x0 + -0.399 x1,0.004084,0.003334,True,3.0,0.0686,0.207
+SparsePolyODE,O04,clean,1,ok,SparsePolyODE(3 terms),0.243454,0.191791,True,3.0,0.032,0.124
+NeuralODE,O04,clean,1,unsupported,,,,,,,
+COSMOS,O04,clean,1,ok,dx/dt = 1.0005*v; dv/dt = -4.0021*x + -0.4004*v,0.002784,0.00219,True,3.0,2.6485,0.165
+PySINDy,O04,clean,2,ok, 0.999 x1; -3.996 x0 + -0.399 x1,0.004084,0.003334,True,3.0,0.0736,0.208
+SparsePolyODE,O04,clean,2,ok,SparsePolyODE(3 terms),0.243454,0.191791,True,3.0,0.0354,0.124
+NeuralODE,O04,clean,2,unsupported,,,,,,,
+COSMOS,O04,clean,2,ok,dx/dt = 1.0005*v; dv/dt = -4.0021*x + -0.4004*v,0.002784,0.00219,True,3.0,2.6717,0.167
+PySINDy,O04,clean,3,ok, 0.999 x1; -3.996 x0 + -0.399 x1,0.004084,0.003334,True,3.0,0.0652,0.208
+SparsePolyODE,O04,clean,3,ok,SparsePolyODE(3 terms),0.243454,0.191791,True,3.0,0.0328,0.124
+NeuralODE,O04,clean,3,unsupported,,,,,,,
+COSMOS,O04,clean,3,ok,dx/dt = 1.0005*v; dv/dt = -4.0021*x + -0.4004*v,0.002784,0.00219,True,3.0,2.6596,0.169
+PySINDy,O04,clean,4,ok, 0.999 x1; -3.996 x0 + -0.399 x1,0.004084,0.003334,True,3.0,0.0531,0.207
+SparsePolyODE,O04,clean,4,ok,SparsePolyODE(3 terms),0.243454,0.191791,True,3.0,0.0328,0.124
+NeuralODE,O04,clean,4,unsupported,,,,,,,
+COSMOS,O04,clean,4,ok,dx/dt = 1.0005*v; dv/dt = -4.0021*x + -0.4004*v,0.002784,0.00219,True,3.0,2.8241,0.163
+PySINDy,O04,noise_5pct,0,ok, 0.990 x1; -4.016 x0 + -0.395 x1,0.06557,0.013588,True,3.0,0.0779,0.208
+SparsePolyODE,O04,noise_5pct,0,ok,SparsePolyODE(3 terms),0.301266,0.212,True,3.0,0.0357,0.124
+NeuralODE,O04,noise_5pct,0,unsupported,,,,,,,
+COSMOS,O04,noise_5pct,0,ok,dx/dt = 0.9900*v; dv/dt = -4.0259*x + -0.3802*v,0.071678,0.024427,True,3.0,2.8549,0.168
+PySINDy,O04,noise_5pct,1,ok, 1.016 x1; -3.992 x0 + -0.392 x1,0.056346,0.030565,True,3.0,0.0735,0.207
+SparsePolyODE,O04,noise_5pct,1,ok,SparsePolyODE(3 terms),0.247133,0.184745,True,3.0,0.0358,0.124
+NeuralODE,O04,noise_5pct,1,unsupported,,,,,,,
+COSMOS,O04,noise_5pct,1,ok,dx/dt = 1.0007*v; dv/dt = -4.0226*x + -0.4197*v,0.052665,0.021559,True,3.0,2.3168,0.168
+PySINDy,O04,noise_5pct,2,ok, 0.989 x1; -3.977 x0 + -0.383 x1,0.065745,0.038385,True,3.0,0.0333,0.207
+SparsePolyODE,O04,noise_5pct,2,ok,SparsePolyODE(3 terms),0.280253,0.217433,True,3.0,0.0127,0.124
+NeuralODE,O04,noise_5pct,2,unsupported,,,,,,,
+COSMOS,O04,noise_5pct,2,ok,dx/dt = 0.9988*v; dv/dt = -4.0357*x + -0.3929*v,0.049747,0.02001,True,3.0,1.2163,0.164
+PySINDy,O04,noise_5pct,3,ok, 0.999 x1 + -0.163 x0^2; -4.013 x0 + -0.415 x1,0.073492,0.048142,True,4.0,0.0335,0.207
+SparsePolyODE,O04,noise_5pct,3,ok,SparsePolyODE(3 terms),0.231963,0.191185,True,3.0,0.013,0.124
+NeuralODE,O04,noise_5pct,3,unsupported,,,,,,,
+COSMOS,O04,noise_5pct,3,ok,dx/dt = 1.0133*v; dv/dt = -3.9853*x + -0.4137*v,0.062835,0.024088,True,3.0,1.2883,0.167
+PySINDy,O04,noise_5pct,4,ok, 1.008 x1; -3.987 x0 + -0.338 x1,0.111157,0.06892,True,3.0,0.0582,0.207
+SparsePolyODE,O04,noise_5pct,4,ok,SparsePolyODE(4 terms),0.273905,0.21358,True,4.0,0.022,0.124
+NeuralODE,O04,noise_5pct,4,unsupported,,,,,,,
+COSMOS,O04,noise_5pct,4,ok,dx/dt = 1.0109*v; dv/dt = -3.9596*x + -0.3794*v,0.05491,0.018832,True,3.0,5.5533,0.166
+PySINDy,O04,long_horizon,0,ok, 0.999 x1; -3.996 x0 + -0.399 x1,0.004084,0.002771,True,3.0,0.0693,0.207
+SparsePolyODE,O04,long_horizon,0,ok,SparsePolyODE(3 terms),0.243454,0.160544,True,3.0,0.0378,0.124
+NeuralODE,O04,long_horizon,0,unsupported,,,,,,,
+COSMOS,O04,long_horizon,0,ok,dx/dt = 1.0005*v; dv/dt = -4.0021*x + -0.4004*v,0.002784,0.001824,True,3.0,3.4338,0.181
+PySINDy,O04,long_horizon,1,ok, 0.999 x1; -3.996 x0 + -0.399 x1,0.004084,0.002771,True,3.0,0.0728,0.208
+SparsePolyODE,O04,long_horizon,1,ok,SparsePolyODE(3 terms),0.243454,0.160544,True,3.0,0.0243,0.124
+NeuralODE,O04,long_horizon,1,unsupported,,,,,,,
+COSMOS,O04,long_horizon,1,ok,dx/dt = 1.0005*v; dv/dt = -4.0021*x + -0.4004*v,0.002784,0.001824,True,3.0,3.4809,0.181
+PySINDy,O04,long_horizon,2,ok, 0.999 x1; -3.996 x0 + -0.399 x1,0.004084,0.002771,True,3.0,0.0705,0.207
+SparsePolyODE,O04,long_horizon,2,ok,SparsePolyODE(3 terms),0.243454,0.160544,True,3.0,0.0295,0.124
+NeuralODE,O04,long_horizon,2,unsupported,,,,,,,
+COSMOS,O04,long_horizon,2,ok,dx/dt = 1.0005*v; dv/dt = -4.0021*x + -0.4004*v,0.002784,0.001824,True,3.0,3.4305,0.182
+PySINDy,O04,long_horizon,3,ok, 0.999 x1; -3.996 x0 + -0.399 x1,0.004084,0.002771,True,3.0,0.076,0.207
+SparsePolyODE,O04,long_horizon,3,ok,SparsePolyODE(3 terms),0.243454,0.160544,True,3.0,0.0305,0.124
+NeuralODE,O04,long_horizon,3,unsupported,,,,,,,
+COSMOS,O04,long_horizon,3,ok,dx/dt = 1.0005*v; dv/dt = -4.0021*x + -0.4004*v,0.002784,0.001824,True,3.0,3.6355,0.181
+PySINDy,O04,long_horizon,4,ok, 0.999 x1; -3.996 x0 + -0.399 x1,0.004084,0.002771,True,3.0,0.0674,0.207
+SparsePolyODE,O04,long_horizon,4,ok,SparsePolyODE(3 terms),0.243454,0.160544,True,3.0,0.021,0.124
+NeuralODE,O04,long_horizon,4,unsupported,,,,,,,
+COSMOS,O04,long_horizon,4,ok,dx/dt = 1.0005*v; dv/dt = -4.0021*x + -0.4004*v,0.002784,0.001824,True,3.0,3.3878,0.181
+PySINDy,O05,clean,0,ok, 0.000,6.473462,6.694959,False,0.0,0.052,0.106
+SparsePolyODE,O05,clean,0,ok,SparsePolyODE(2 terms),0.269578,0.415455,True,2.0,0.0267,0.061
+NeuralODE,O05,clean,0,unsupported,,,,,,,
+COSMOS,O05,clean,0,ok,dx/dt = 0,6.473462,6.694959,True,0.0,0.1742,0.109
+PySINDy,O05,clean,1,ok, 0.000,6.473462,6.694959,False,0.0,0.0579,0.106
+SparsePolyODE,O05,clean,1,ok,SparsePolyODE(2 terms),0.269578,0.415455,True,2.0,0.023,0.061
+NeuralODE,O05,clean,1,unsupported,,,,,,,
+COSMOS,O05,clean,1,ok,dx/dt = 0,6.473462,6.694959,True,0.0,0.1653,0.114
+PySINDy,O05,clean,2,ok, 0.000,6.473462,6.694959,False,0.0,0.0527,0.106
+SparsePolyODE,O05,clean,2,ok,SparsePolyODE(2 terms),0.269578,0.415455,True,2.0,0.0286,0.061
+NeuralODE,O05,clean,2,unsupported,,,,,,,
+COSMOS,O05,clean,2,ok,dx/dt = 0,6.473462,6.694959,True,0.0,0.1867,0.113
+PySINDy,O05,clean,3,ok, 0.000,6.473462,6.694959,False,0.0,0.0457,0.106
+SparsePolyODE,O05,clean,3,ok,SparsePolyODE(2 terms),0.269578,0.415455,True,2.0,0.0225,0.061
+NeuralODE,O05,clean,3,unsupported,,,,,,,
+COSMOS,O05,clean,3,ok,dx/dt = 0,6.473462,6.694959,True,0.0,0.1913,0.109
+PySINDy,O05,clean,4,ok, 0.000,6.473462,6.694959,False,0.0,0.0617,0.106
+SparsePolyODE,O05,clean,4,ok,SparsePolyODE(2 terms),0.269578,0.415455,True,2.0,0.0265,0.061
+NeuralODE,O05,clean,4,unsupported,,,,,,,
+COSMOS,O05,clean,4,ok,dx/dt = 0,6.473462,6.694959,True,0.0,0.1846,0.113
+PySINDy,O05,noise_5pct,0,ok, 0.000,6.513702,6.694959,False,0.0,0.0476,0.106
+SparsePolyODE,O05,noise_5pct,0,ok,SparsePolyODE(2 terms),0.565649,0.814647,False,2.0,0.0258,0.061
+NeuralODE,O05,noise_5pct,0,unsupported,,,,,,,
+COSMOS,O05,noise_5pct,0,ok,dx/dt = 0,6.513702,6.694959,True,0.0,0.1665,0.114
+PySINDy,O05,noise_5pct,1,ok, 0.000,6.633754,6.694959,False,0.0,0.052,0.106
+SparsePolyODE,O05,noise_5pct,1,ok,SparsePolyODE(2 terms),0.292636,0.185875,True,2.0,0.0283,0.061
+NeuralODE,O05,noise_5pct,1,unsupported,,,,,,,
+COSMOS,O05,noise_5pct,1,ok,dx/dt = 0,6.633754,6.694959,True,0.0,0.3435,0.118
+PySINDy,O05,noise_5pct,2,ok, 1.621 1 + -0.118 x0,1.448662,0.993466,False,2.0,0.0534,0.112
+SparsePolyODE,O05,noise_5pct,2,ok,SparsePolyODE(2 terms),0.266792,0.199528,True,2.0,0.0273,0.061
+NeuralODE,O05,noise_5pct,2,unsupported,,,,,,,
+COSMOS,O05,noise_5pct,2,ok,dx/dt = 0,6.604324,6.694959,True,0.0,0.1812,0.113
+PySINDy,O05,noise_5pct,3,ok, 0.834 1,2.286198,2.013953,False,1.0,0.0552,0.106
+SparsePolyODE,O05,noise_5pct,3,ok,SparsePolyODE(2 terms),0.480106,0.723645,True,2.0,0.0263,0.061
+NeuralODE,O05,noise_5pct,3,unsupported,,,,,,,
+COSMOS,O05,noise_5pct,3,ok,dx/dt = 0,6.640308,6.694959,True,0.0,0.3362,0.122
+PySINDy,O05,noise_5pct,4,ok, 1.784 1 + -0.129 x0,1.230623,0.839002,False,2.0,0.0522,0.112
+SparsePolyODE,O05,noise_5pct,4,ok,SparsePolyODE(2 terms),0.998258,1.058423,False,2.0,0.0256,0.061
+NeuralODE,O05,noise_5pct,4,unsupported,,,,,,,
+COSMOS,O05,noise_5pct,4,ok,dx/dt = 0,6.761614,6.694959,True,0.0,0.1685,0.11
+PySINDy,O05,long_horizon,0,ok, 0.000,6.473462,6.694959,False,0.0,0.0475,0.106
+SparsePolyODE,O05,long_horizon,0,ok,SparsePolyODE(2 terms),0.269578,0.415455,True,2.0,0.026,0.061
+NeuralODE,O05,long_horizon,0,unsupported,,,,,,,
+COSMOS,O05,long_horizon,0,ok,dx/dt = 0,6.473462,6.694959,True,0.0,0.1678,0.114
+PySINDy,O05,long_horizon,1,ok, 0.000,6.473462,6.694959,False,0.0,0.0413,0.106
+SparsePolyODE,O05,long_horizon,1,ok,SparsePolyODE(2 terms),0.269578,0.415455,True,2.0,0.027,0.061
+NeuralODE,O05,long_horizon,1,unsupported,,,,,,,
+COSMOS,O05,long_horizon,1,ok,dx/dt = 0,6.473462,6.694959,True,0.0,0.1755,0.114
+PySINDy,O05,long_horizon,2,ok, 0.000,6.473462,6.694959,False,0.0,0.0503,0.106
+SparsePolyODE,O05,long_horizon,2,ok,SparsePolyODE(2 terms),0.269578,0.415455,True,2.0,0.0271,0.061
+NeuralODE,O05,long_horizon,2,unsupported,,,,,,,
+COSMOS,O05,long_horizon,2,ok,dx/dt = 0,6.473462,6.694959,True,0.0,0.1848,0.109
+PySINDy,O05,long_horizon,3,ok, 0.000,6.473462,6.694959,False,0.0,0.0593,0.106
+SparsePolyODE,O05,long_horizon,3,ok,SparsePolyODE(2 terms),0.269578,0.415455,True,2.0,0.0225,0.061
+NeuralODE,O05,long_horizon,3,unsupported,,,,,,,
+COSMOS,O05,long_horizon,3,ok,dx/dt = 0,6.473462,6.694959,True,0.0,0.1808,0.113
+PySINDy,O05,long_horizon,4,ok, 0.000,6.473462,6.694959,False,0.0,0.0536,0.106
+SparsePolyODE,O05,long_horizon,4,ok,SparsePolyODE(2 terms),0.269578,0.415455,True,2.0,0.0277,0.061
+NeuralODE,O05,long_horizon,4,unsupported,,,,,,,
+COSMOS,O05,long_horizon,4,ok,dx/dt = 0,6.473462,6.694959,True,0.0,0.1739,0.113

@@ -1,0 +1,9 @@
+dataset_id,equation,variables,difficulty,domain,sample_count,noise_level,seed,source
+A01,3*x+5,x,easy,"[-5.0,5.0]",500,0.0,42,synthetic
+A02,2*x**2+3*x+1,x,easy,"[-5.0,5.0]",500,0.0,42,synthetic
+A03,sin(x),x,medium,"[-6.28,6.28]",500,0.0,42,synthetic
+A04,exp(-0.5*x),x,medium,"[0.0,6.0]",500,0.0,42,synthetic
+A05,1/(x+2),x,medium,"[-1.5,5.0]",500,0.0,42,synthetic
+A06,x1**2+2*x2,"x1,x2",medium,"[-3.0,3.0]",500,0.0,42,synthetic
+A07,x**2+0.5*sin(x),x,hard,"[-4.0,4.0]",500,0.0,42,synthetic
+A08,sqrt(x+3),x,hard,"[-2.5,6.0]",500,0.0,42,synthetic

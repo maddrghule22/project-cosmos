@@ -6,9 +6,16 @@ __pycache__/
 .ruff_cache/
 .env
 *.log
+node_modules/
+app/frontend/dist/
+storage/
+*.db
+**/checkpoints/
+hall_of_fame*
 data/raw/
 data/processed/
-results/
+results/*
+!results/final_release/
 mlruns/
 .DS_Store
 Thumbs.db

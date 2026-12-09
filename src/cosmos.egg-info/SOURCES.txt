@@ -1,0 +1,13 @@
+pyproject.toml
+src/cosmos/__init__.py
+src/cosmos.egg-info/PKG-INFO
+src/cosmos.egg-info/SOURCES.txt
+src/cosmos.egg-info/dependency_links.txt
+src/cosmos.egg-info/top_level.txt
+src/cosmos/generators/__init__.py
+src/cosmos/generators/algebraic.py
+src/cosmos/generators/benchmark_registry.py
+src/cosmos/generators/circuits.py
+src/cosmos/generators/mechanics.py
+src/cosmos/generators/oscillators.py
+tests/test_scientific_environment.py

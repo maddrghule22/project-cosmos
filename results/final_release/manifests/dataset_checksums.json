@@ -1,0 +1,11 @@
+{
+  "results/final_release/ablations/physics_validation_ablation.csv": "43d34fd182249fc0d388056711d3c67aec0b9749f75d86ea9c0c7e69b158f66b",
+  "results/final_release/ablations/results.csv": "8b036051dbaef01e92aa34e881928eb492046bf054206c869171f59084a8e47f",
+  "results/final_release/ablations/statistical_tests.csv": "9acab58eef14c5562781b57179a1000d1d2b690f1fff0be05b42a8f774021ed0",
+  "results/final_release/algebraic/ood_extrapolation.csv": "d10550087c90c9e11ba79268ca2c3f4cd68ef18de2ef9e70304d910ac3e9e2e3",
+  "results/final_release/benchmarks/sindy_optimizers.csv": "7228c4580010c1f19e4257909413a79a5888e7586d4f9d9b57e9a028048d38f7",
+  "results/final_release/benchmarks/statistical_tests.csv": "fc6715c5aebbe0bb081e6e420b7fb4139be56bb614a3ad19bd4a4c2cc1f867f0",
+  "results/final_release/benchmarks/track_a_comparison.csv": "fe8f693c77d9b2482d1a442e3dbed6a7c0fd68bd9c874baf77cba1864bf7c160",
+  "results/final_release/benchmarks/track_b_comparison.csv": "bebb4bbc609869f0c06c40b41dd1f337283a4acda0207a46af66617c6487c71c",
+  "results/final_release/ode/long_horizon_metrics.csv": "d2f5c11251a93410a947f6806882902647da51df7ed4d346c2c14772d09a1eff"
+}

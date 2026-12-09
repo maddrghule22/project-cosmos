@@ -1,0 +1,12 @@
+{
+  "dataset_id": "A04",
+  "name": "Exponential Decay",
+  "equation": "y = exp(-0.5*x)",
+  "sympy_expression": "exp(-0.5*x)",
+  "variables": [
+    "x"
+  ],
+  "constants": {
+    "k": 0.5
+  }
+}

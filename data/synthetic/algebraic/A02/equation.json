@@ -1,0 +1,14 @@
+{
+  "dataset_id": "A02",
+  "name": "Quadratic Polynomial",
+  "equation": "y = 2*x**2 + 3*x + 1",
+  "sympy_expression": "2*x**2 + 3*x + 1",
+  "variables": [
+    "x"
+  ],
+  "constants": {
+    "a": 2.0,
+    "b": 3.0,
+    "c": 1.0
+  }
+}

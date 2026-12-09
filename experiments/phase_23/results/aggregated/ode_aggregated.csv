@@ -1,0 +1,10 @@
+algorithm,condition,n,rmse_median,ood_rmse_median,recovery_rate,complexity_mean,runtime_mean,peak_mem_mean
+COSMOS,clean,20,0.0069,0.0062,1.0,1.5,1.9876,0.4672
+COSMOS,long_horizon,20,0.0069,0.0093,1.0,1.5,2.0261,0.1504
+COSMOS,noise_5pct,20,0.0845,0.047,1.0,1.65,1.5562,0.1403
+PySINDy,clean,20,0.0098,0.0089,0.75,1.5,0.0599,0.1614
+PySINDy,long_horizon,20,0.0098,0.0132,0.75,1.5,0.0556,0.1566
+PySINDy,noise_5pct,20,0.1198,0.0746,0.7,2.15,0.0537,0.1584
+SparsePolyODE,clean,20,0.2328,0.1979,1.0,2.25,0.0271,0.0928
+SparsePolyODE,long_horizon,20,0.2328,0.2493,1.0,2.25,0.025,0.0925
+SparsePolyODE,noise_5pct,20,0.2703,0.2061,0.9,2.6,0.0234,0.0925

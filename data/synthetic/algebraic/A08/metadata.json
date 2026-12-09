@@ -1,0 +1,23 @@
+{
+  "dataset_id": "A08",
+  "track": "algebraic",
+  "difficulty": "hard",
+  "train_domain": {
+    "x": [
+      -2.5,
+      6.0
+    ]
+  },
+  "ood_domain": {
+    "x": [
+      6.0,
+      15.0
+    ]
+  },
+  "units": {
+    "x": "dimensionless",
+    "y": "dimensionless"
+  },
+  "dummy_variables": [],
+  "source": "synthetic"
+}
