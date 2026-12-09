@@ -90,15 +90,16 @@ def _render_algebraic_results(res, work_df: pd.DataFrame, input_cols: list[str],
         f"{law_info['description']}"
     )
     st.success(f"Relevant Variables Selected: `{res.experiment_metadata['variable_report']['selected']}`")
+    sym_locals = {c: sp.Symbol(c) for c in sel_c.variables}
     if true_expr:
         c_true, c_disc = st.columns(2)
         c_true.markdown("**Ground-Truth Law:**")
-        c_true.latex(f"{sp.latex(sp.Symbol(target_label))} = {sp.latex(sp.sympify(true_expr))}")
+        c_true.latex(f"{sp.latex(sp.Symbol(target_label))} = {sp.latex(sp.sympify(true_expr, locals=sym_locals))}")
         c_disc.markdown("**COSMOS Discovered Law:**")
-        c_disc.latex(f"{sp.latex(sp.Symbol(target_label))} = {sp.latex(sp.sympify(sel_c.expression))}")
+        c_disc.latex(f"{sp.latex(sp.Symbol(target_label))} = {sp.latex(sp.sympify(sel_c.expression, locals=sym_locals))}")
     else:
         st.markdown(f"**COSMOS Discovered Law:** `{target_label} = {sel_c.expression}`")
-        st.latex(f"{sp.latex(sp.Symbol(target_label))} = {sp.latex(sp.sympify(sel_c.expression))}")
+        st.latex(f"{sp.latex(sp.Symbol(target_label))} = {sp.latex(sp.sympify(sel_c.expression, locals=sym_locals))}")
 
     m1, m2, m3, m4, m5 = st.columns(5)
     m1.metric("Complexity", sel_c.complexity)

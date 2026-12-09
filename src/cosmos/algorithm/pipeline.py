@@ -93,7 +93,11 @@ def _run_track_a_algebraic(dataset: Dict[str, Any], config: COSMOSConfig) -> Dis
         var_report = {"scores": {c: 1.0 for c in feature_cols}, "selected": feature_cols}
         selected_cols = feature_cols
 
-    # Stage 4: Candidate discovery across independent seeds
+    # Stage 4: Candidate discovery across independent seeds (use SymPy-safe aliases)
+    safe_cols = [f"x_var_{i}" for i in range(len(selected_cols))]
+    safe_to_orig = {sp.Symbol(sc): sp.Symbol(oc) for sc, oc in zip(safe_cols, selected_cols)}
+    orig_locals = {oc: sp.Symbol(oc) for oc in selected_cols}
+
     raw_exprs: List[Tuple[int, str, int]] = []
     for seed in config.seeds:
         engine = COSMOSPySREngine(
@@ -108,17 +112,22 @@ def _run_track_a_algebraic(dataset: Dict[str, Any], config: COSMOSConfig) -> Dis
             random_state=seed,
             output_directory=Path(config.checkpoint_dir) / f"alg_s{seed}",
         )
-        engine.fit(X_tr[selected_cols].to_numpy(dtype=float), y_tr, variable_names=selected_cols)
+        engine.fit(X_tr[selected_cols].to_numpy(dtype=float), y_tr, variable_names=safe_cols)
         eq_df = engine.model.equations_
         for _, row in eq_df.iterrows():
-            raw_exprs.append((seed, str(row["equation"]), int(row["complexity"])))
+            raw_s = str(row["equation"])
+            try:
+                mapped = str(sp.sympify(raw_s).subs(safe_to_orig))
+            except Exception:
+                mapped = raw_s
+            raw_exprs.append((seed, mapped, int(row["complexity"])))
 
     # Stage 5: Normalize & deduplicate
     norm_list: List[str] = []
     unique_map: Dict[str, Tuple[int, str, int]] = {}
     for seed, expr_str, pysr_comp in raw_exprs:
         try:
-            norm_expr = str(sp.simplify(sp.sympify(expr_str)))
+            norm_expr = str(sp.simplify(sp.sympify(expr_str, locals=orig_locals)))
         except Exception:
             norm_expr = expr_str
         norm_list.append(norm_expr)
@@ -138,7 +147,7 @@ def _run_track_a_algebraic(dataset: Dict[str, Any], config: COSMOSConfig) -> Dis
     ood_df = dataset.get("ood_df")
     for idx, (norm_expr, (seed, raw_expr, pysr_comp)) in enumerate(unique_map.items()):
         eq_id = f"alg_{idx:03d}"
-        comp_info = analyze_complexity(norm_expr)
+        comp_info = analyze_complexity(sp.sympify(norm_expr, locals=orig_locals))
         val_pred = _eval_algebraic_expr(raw_expr, X_val[selected_cols])
         val_rmse = _rmse(y_val, val_pred)
         if not np.isfinite(val_rmse) or val_rmse > 1e3:
