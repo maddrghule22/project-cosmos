@@ -159,7 +159,7 @@ def identify_scientific_law(
             "description": "Potential energy stored in a linear spring.",
         }
 
-    # Match against the 200-law catalog by physical variable signature
+    # Match against the 400-law catalog by physical variable signature
     if not evset.issubset({"x", "x1", "x2"}):
         from cosmos.generators.law_library import ALGEBRAIC_LAWS
 
@@ -192,7 +192,7 @@ def identify_scientific_law(
                 "law_name": best.name,
                 "law_family": best.category,
                 "canonical_form": f"{target_name} = {best.equation}",
-                "description": f"Matched {best.name} ({best.law_id}) from the 200-law COSMOS catalog.",
+                "description": f"Matched {best.name} ({best.law_id}) from the 400-law COSMOS catalog.",
             }
 
     # General mathematical law classification
