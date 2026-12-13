@@ -1,7 +1,9 @@
 import axios from 'axios';
 import type { CandidateInfo, DashboardSummary, DatasetInfo, ExperimentInfo } from '../types/studio';
 
-const api = axios.create({ baseURL: '/api/v1' });
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL || '/api/v1',
+});
 
 export const fetchDashboard = async (): Promise<DashboardSummary> =>
   (await api.get('/dashboard')).data;

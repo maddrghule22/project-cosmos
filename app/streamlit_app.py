@@ -218,19 +218,30 @@ with tab0:
                     default=["square", "sin", "cos", "exp", "sqrt"],
                 )
                 if st.button("Discover Algebraic Law from CSV", type="primary"):
-                    with st.spinner("Running COSMOS 9-stage discovery pipeline..."):
-                        work_df = raw_df[input_cols + [target_col]].dropna().rename(columns={target_col: "y"})
-                        cfg = COSMOSConfig(
-                            **profile_cfg,
-                            unary_operators=ops_csv or ["square"],
-                            use_variable_screening=use_var_screen,
-                            use_complexity_selection=use_complexity,
-                            use_physics_validation=use_physics,
-                            domain_variable=input_cols[0],
-                            domain_range=(float(work_df[input_cols[0]].min()), float(work_df[input_cols[0]].max())),
+                    if not input_cols:
+                        st.error("Please select at least one input column.")
+                    else:
+                        work_df = (
+                            raw_df[input_cols + [target_col]]
+                            .replace([np.inf, -np.inf], np.nan)
+                            .dropna()
+                            .rename(columns={target_col: "y"})
                         )
-                        res = cosmos_discover({"df": work_df}, track="algebraic", config=cfg)
-                    _render_algebraic_results(res, work_df, input_cols, target_col)
+                        if work_df.empty:
+                            st.error("No finite rows remain after removing NaN/Inf values.")
+                        else:
+                            with st.spinner("Running COSMOS 9-stage discovery pipeline..."):
+                                cfg = COSMOSConfig(
+                                    **profile_cfg,
+                                    unary_operators=ops_csv or ["square"],
+                                    use_variable_screening=use_var_screen,
+                                    use_complexity_selection=use_complexity,
+                                    use_physics_validation=use_physics,
+                                    domain_variable=input_cols[0],
+                                    domain_range=(float(work_df[input_cols[0]].min()), float(work_df[input_cols[0]].max())),
+                                )
+                                res = cosmos_discover({"df": work_df}, track="algebraic", config=cfg)
+                            _render_algebraic_results(res, work_df, input_cols, target_col)
         else:
             oc1, oc2, oc3 = st.columns(3)
             time_col = oc1.selectbox("Time Column", numeric_cols, index=0)
@@ -245,7 +256,7 @@ with tab0:
                     ode_df = raw_df.copy()
                     ode_df["time"] = ode_df[time_col]
                     ode_df["trajectory_id"] = 0 if traj_col == "(Single Trajectory)" else ode_df[traj_col]
-                    ode_df = ode_df[["trajectory_id", "time"] + state_cols].dropna()
+                    ode_df = ode_df[["trajectory_id", "time"] + state_cols].replace([np.inf, -np.inf], np.nan).dropna()
                     if ode_df["trajectory_id"].nunique() >= 2:
                         res_ode = cosmos_discover({"df": ode_df}, track="ode", config=COSMOSConfig(ode_degree=2, ode_threshold=thr_csv))
                         sel_c = next(c for c in res_ode.candidates if c.equation_id == res_ode.selected_candidate_id)

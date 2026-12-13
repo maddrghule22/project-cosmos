@@ -44,10 +44,16 @@ def _analyze_variables_algebraic(
     threshold: float,
 ) -> Dict[str, Any]:
     """Screen relevant vs irrelevant variables on training split using MI + RF importance."""
-    mi = mutual_info_regression(X_train, y_train, random_state=0)
+    X_safe = np.nan_to_num(X_train, nan=0.0, posinf=1e30, neginf=-1e30)
+    y_safe = np.nan_to_num(y_train, nan=0.0, posinf=1e30, neginf=-1e30)
+    if np.max(np.abs(X_safe)) > 1e12:
+        X_safe = np.sign(X_safe) * np.log1p(np.abs(X_safe))
+    if np.max(np.abs(y_safe)) > 1e12:
+        y_safe = np.sign(y_safe) * np.log1p(np.abs(y_safe))
+    mi = mutual_info_regression(X_safe, y_safe, random_state=0)
     mi_norm = mi / max(float(np.max(mi)), 1e-12)
     rf = RandomForestRegressor(n_estimators=60, random_state=0)
-    rf.fit(X_train, y_train)
+    rf.fit(X_safe, y_safe)
     rf_imp = rf.feature_importances_
     rf_norm = rf_imp / max(float(np.max(rf_imp)), 1e-12)
     combined = np.maximum(mi_norm, rf_norm)
@@ -78,7 +84,9 @@ def _rmse(y_true: np.ndarray, y_pred: np.ndarray) -> float:
 
 
 def _run_track_a_algebraic(dataset: Dict[str, Any], config: COSMOSConfig) -> DiscoveryResult:
-    df = dataset["df"].dropna().copy()
+    df = dataset["df"].replace([np.inf, -np.inf], np.nan).dropna().copy()
+    if df.empty:
+        raise ValueError("Dataset contains no finite rows after removing NaN/Inf values.")
     feature_cols = dataset.get("feature_cols") or [
         c for c in df.columns if c not in ("y", "y_clean")
     ]
@@ -119,11 +127,20 @@ def _run_track_a_algebraic(dataset: Dict[str, Any], config: COSMOSConfig) -> Dis
             output_directory=Path(config.checkpoint_dir) / f"alg_s{seed}",
         )
         engine.fit(X_tr[selected_cols].to_numpy(dtype=float), y_tr, variable_names=safe_cols)
+        x_scales = getattr(engine, "_x_scales", np.ones(len(safe_cols), dtype=float))
+        y_scale = float(getattr(engine, "_y_scale", 1.0))
+        unscale_map = {
+            sp.Symbol(sc): (sp.Symbol(oc) / float(xs) if xs != 1.0 else sp.Symbol(oc))
+            for sc, oc, xs in zip(safe_cols, selected_cols, x_scales)
+        }
         eq_df = engine.model.equations_
         for _, row in eq_df.iterrows():
             raw_s = str(row["equation"])
             try:
-                mapped = str(sp.sympify(raw_s).subs(safe_to_orig))
+                sym_expr = sp.sympify(raw_s).subs(unscale_map)
+                if y_scale != 1.0:
+                    sym_expr = sp.Float(y_scale) * sym_expr
+                mapped = str(sym_expr)
             except Exception:
                 mapped = raw_s
             raw_exprs.append((seed, mapped, int(row["complexity"])))
@@ -156,7 +173,8 @@ def _run_track_a_algebraic(dataset: Dict[str, Any], config: COSMOSConfig) -> Dis
         comp_info = analyze_complexity(sp.sympify(norm_expr, locals=orig_locals))
         val_pred = _eval_algebraic_expr(raw_expr, X_val[selected_cols])
         val_rmse = _rmse(y_val, val_pred)
-        if not np.isfinite(val_rmse) or val_rmse > 1e3:
+        y_scale_val = max(float(np.std(y_val)), float(np.max(np.abs(y_val))), 1.0)
+        if not np.isfinite(val_rmse) or (val_rmse / y_scale_val) > 1e3:
             continue
 
         phys_status = "Pass"
@@ -298,7 +316,8 @@ def _run_track_b_ode(dataset: Dict[str, Any], config: COSMOSConfig) -> Discovery
             val_rmse = _rmse(true_val, pred_val)
         except Exception:
             val_rmse = float("inf")
-        if not np.isfinite(val_rmse) or val_rmse > 1e3:
+        y_scale_val = max(float(np.std(true_val)), float(np.max(np.abs(true_val))), 1.0)
+        if not np.isfinite(val_rmse) or (val_rmse / y_scale_val) > 1e3:
             continue
 
         ood_rmse = None

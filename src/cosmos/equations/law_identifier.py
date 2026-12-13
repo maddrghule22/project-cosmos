@@ -82,7 +82,7 @@ def identify_scientific_law(
     expr_str = str(expr) if expr is not None else expression
     denom_vars_lower: set[str] = set()
     if expr is not None:
-        _, denom_expr = sp.fraction(expr)
+        _, denom_expr = sp.fraction(sp.together(expr))
         denom_vars_lower = {s.name.lower() for s in denom_expr.free_symbols}
 
     # Named physical laws by variable signature + structure
@@ -157,6 +157,54 @@ def identify_scientific_law(
             "law_family": "Classical Mechanics",
             "canonical_form": "U = 0.5 * k * x^2",
             "description": "Potential energy stored in a linear spring.",
+        }
+    if any("mass" in v or v == "m" for v in evset) and (
+        "temp" in tlow or tlow in ("t", "t_h", "hawking_temp")
+    ) and any("mass" in dv or dv == "m" for dv in denom_vars_lower):
+        return {
+            "law_name": "Hawking Radiation Temperature Law",
+            "law_family": "Quantum Gravity / Black Hole Thermodynamics",
+            "canonical_form": "T_H = hbar * c^3 / (8 * pi * G * k_B * M)",
+            "description": "Black hole Hawking temperature is inversely proportional to its mass.",
+        }
+    if any("mass" in v or v == "m" for v in evset) and (
+        "power" in tlow or "lum" in tlow or tlow == "p"
+    ) and any("mass" in dv or dv == "m" for dv in denom_vars_lower):
+        return {
+            "law_name": "Hawking Radiation Luminosity Law",
+            "law_family": "Quantum Gravity / Black Hole Thermodynamics",
+            "canonical_form": "P = hbar * c^6 / (15360 * pi * G^2 * M^2)",
+            "description": "Hawking radiation power scales inversely with the square of black hole mass.",
+        }
+    if any("mass" in v or v == "m" for v in evset) and ("evap" in tlow or "time" in tlow):
+        return {
+            "law_name": "Black Hole Hawking Evaporation Time Law",
+            "law_family": "Quantum Gravity / Black Hole Thermodynamics",
+            "canonical_form": "t_evap = 5120 * pi * G^2 * M^3 / (hbar * c^4)",
+            "description": "Black hole evaporation lifetime scales with the cube of its mass.",
+        }
+    if any("mass" in v or v == "m" for v in evset) and ("schwarzschild" in tlow or "radius" in tlow or tlow == "r_s"):
+        return {
+            "law_name": "Schwarzschild Radius Law",
+            "law_family": "General Relativity / Astrophysics",
+            "canonical_form": "r_s = 2 * G * M / c^2",
+            "description": "Event horizon radius of a non-rotating black hole scales linearly with mass.",
+        }
+    if any("temp" in v or v == "t" for v in evset) and ("wavelength" in tlow or "lambda" in tlow):
+        return {
+            "law_name": "Wien's Displacement Law",
+            "law_family": "Thermodynamics / Blackbody Radiation",
+            "canonical_form": "lambda_peak = b / T",
+            "description": "Peak blackbody emission wavelength is inversely proportional to temperature.",
+        }
+    if any("temp" in v or v == "t" for v in evset) and (
+        "power" in tlow or "flux" in tlow or "irradiance" in tlow or "heat" in tlow
+    ) and ("**4" in expr_str):
+        return {
+            "law_name": "Stefan-Boltzmann Solar / Blackbody Radiation Law",
+            "law_family": "Thermodynamics / Astrophysics",
+            "canonical_form": "j* = sigma * T^4",
+            "description": "Radiated thermal power/flux scales with the fourth power of absolute temperature.",
         }
 
     # Match against the 400-law catalog by physical variable signature

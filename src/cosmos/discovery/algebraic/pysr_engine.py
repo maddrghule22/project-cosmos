@@ -63,6 +63,7 @@ class COSMOSPySREngine:
             model_selection="best",
             random_state=random_state,
             deterministic=(procs == 0),
+            precision=64,
             output_directory=str(self.output_directory),
             delete_tempfiles=True,
             progress=progress,
@@ -86,7 +87,26 @@ class COSMOSPySREngine:
         if not np.isfinite(y).all():
             raise ValueError("y contains non-finite values")
 
-        self.model.fit(X, y, variable_names=variable_names)
+        self._x_scales = np.ones(X.shape[1], dtype=float)
+        for j in range(X.shape[1]):
+            col_abs = np.abs(X[:, j])
+            col_max = float(np.max(col_abs))
+            if col_max > 1e5 or (0.0 < col_max < 1e-3):
+                nz = col_abs[col_abs > 0]
+                if len(nz) > 0:
+                    self._x_scales[j] = float(np.exp(np.median(np.log(nz))))
+
+        y_abs = np.abs(y)
+        y_max = float(np.max(y_abs))
+        self._y_scale = 1.0
+        if y_max > 1e5 or (0.0 < y_max < 1e-3):
+            nz_y = y_abs[y_abs > 0]
+            if len(nz_y) > 0:
+                self._y_scale = float(np.exp(np.median(np.log(nz_y))))
+
+        X_fit = X / self._x_scales
+        y_fit = y / self._y_scale
+        self.model.fit(X_fit, y_fit, variable_names=variable_names)
         return self
 
     def get_equations(self):
@@ -95,7 +115,10 @@ class COSMOSPySREngine:
         return self.model.equations_.copy()
 
     def predict(self, X: np.ndarray, index: Optional[int] = None) -> np.ndarray:
-        return np.asarray(self.model.predict(np.asarray(X, dtype=float), index=index), dtype=float)
+        X_arr = np.asarray(X, dtype=float)
+        x_scales = getattr(self, "_x_scales", 1.0)
+        y_scale = getattr(self, "_y_scale", 1.0)
+        return np.asarray(self.model.predict(X_arr / x_scales, index=index), dtype=float) * y_scale
 
     def get_selected_equation(self):
         return self.model.sympy()
