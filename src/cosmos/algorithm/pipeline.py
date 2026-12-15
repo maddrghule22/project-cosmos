@@ -301,91 +301,95 @@ def _run_track_b_ode(dataset: Dict[str, Any], config: COSMOSConfig) -> Discovery
     true_val = val_df[state_cols].to_numpy(dtype=float)
 
     seen_eqs: set[str] = set()
-    for idx, thr in enumerate(thresholds):
-        model = WeakFormODEDiscovery(
-            degree=config.ode_degree,
-            threshold=thr,
-            n_intervals=25,
-            window_points=30,
-        ).fit(train_df, state_cols)
+    degrees = sorted({1, config.ode_degree})
+    idx = 0
+    for deg in degrees:
+        for thr in thresholds:
+            model = WeakFormODEDiscovery(
+                degree=deg,
+                threshold=thr,
+                n_intervals=25,
+                window_points=30,
+            ).fit(train_df, state_cols)
 
-        coef = model.coef_matrix_
-        eq_parts = []
-        for s_idx, s_name in enumerate(state_cols):
-            terms = [
-                f"{coef[s_idx, f_idx]:.4f}*{f_name}"
-                for f_idx, f_name in enumerate(model.feature_names)
-                if abs(coef[s_idx, f_idx]) > 1e-12
-            ]
-            eq_parts.append(f"d{s_name}/dt = " + (" + ".join(terms) if terms else "0"))
-        eq_str = "; ".join(eq_parts)
-        if eq_str in seen_eqs:
-            continue
-        seen_eqs.add(eq_str)
+            coef = model.coef_matrix_
+            eq_parts = []
+            for s_idx, s_name in enumerate(state_cols):
+                terms = [
+                    f"{coef[s_idx, f_idx]:.4f}*{f_name}"
+                    for f_idx, f_name in enumerate(model.feature_names)
+                    if abs(coef[s_idx, f_idx]) > 1e-12
+                ]
+                eq_parts.append(f"d{s_name}/dt = " + (" + ".join(terms) if terms else "0"))
+            eq_str = "; ".join(eq_parts)
+            if eq_str in seen_eqs:
+                continue
+            seen_eqs.add(eq_str)
 
-        try:
-            pred_val = model.simulate_trajectory(y0_val, t_val)
-            val_rmse = _rmse(true_val, pred_val)
-        except Exception:
-            val_rmse = float("inf")
-        y_scale_val = max(float(np.std(true_val)), float(np.max(np.abs(true_val))), 1.0)
-        if not np.isfinite(val_rmse) or (val_rmse / y_scale_val) > 1e3:
-            continue
-
-        ood_rmse = None
-        if config.use_ood_evaluation and ood_df is not None:
-            ood_s = ood_df.sort_values("time")
-            t_ood = ood_s["time"].to_numpy(dtype=float)
-            y0_ood = ood_s[state_cols].iloc[0].to_numpy(dtype=float)
             try:
-                pred_ood = model.simulate_trajectory(y0_ood, t_ood)
-                ood_rmse = _rmse(ood_s[state_cols].to_numpy(dtype=float), pred_ood)
+                pred_val = model.simulate_trajectory(y0_val, t_val)
+                val_rmse = _rmse(true_val, pred_val)
             except Exception:
-                ood_rmse = float("inf")
+                val_rmse = float("inf")
+            y_scale_val = max(float(np.std(true_val)), float(np.max(np.abs(true_val))), 1.0)
+            if not np.isfinite(val_rmse) or (val_rmse / y_scale_val) > 1e3:
+                continue
 
-        phys_status = "Pass"
-        hard_ok = True
-        if config.use_physics_validation and len(state_cols) == 2 and "omega" in (config.parameters or {}):
-            e = oscillator_energy(pred_val[:, 0], pred_val[:, 1], omega=config.parameters["omega"])
-            cons = check_conservation(e, tol=0.05)
-            rep = val_engine.validate_equation(
-                rhs_expr=f"{coef[1, 1]:.4f}*x",
-                conservation_result=cons,
+            ood_rmse = None
+            if config.use_ood_evaluation and ood_df is not None:
+                ood_s = ood_df.sort_values("time")
+                t_ood = ood_s["time"].to_numpy(dtype=float)
+                y0_ood = ood_s[state_cols].iloc[0].to_numpy(dtype=float)
+                try:
+                    pred_ood = model.simulate_trajectory(y0_ood, t_ood)
+                    ood_rmse = _rmse(ood_s[state_cols].to_numpy(dtype=float), pred_ood)
+                except Exception:
+                    ood_rmse = float("inf")
+
+            phys_status = "Pass"
+            hard_ok = True
+            if config.use_physics_validation and len(state_cols) == 2 and "omega" in (config.parameters or {}):
+                e = oscillator_energy(pred_val[:, 0], pred_val[:, 1], omega=config.parameters["omega"])
+                cons = check_conservation(e, tol=0.05)
+                rep = val_engine.validate_equation(
+                    rhs_expr=f"{coef[1, 1]:.4f}*x",
+                    conservation_result=cons,
+                )
+                phys_status = rep.status
+                hard_ok = rep.hard_gates_passed
+
+            eq_id = f"ode_{idx:03d}"
+            active_terms = int(np.sum(np.abs(coef) > 1e-12))
+            cand = EquationCandidate(
+                equation_id=eq_id,
+                expression=eq_str,
+                variables=state_cols,
+                constants={},
+                track="ode",
+                complexity=active_terms,
+                metadata={"threshold": thr},
             )
-            phys_status = rep.status
-            hard_ok = rep.hard_gates_passed
-
-        eq_id = f"ode_{idx:03d}"
-        active_terms = int(np.sum(np.abs(coef) > 1e-12))
-        cand = EquationCandidate(
-            equation_id=eq_id,
-            expression=eq_str,
-            variables=state_cols,
-            constants={},
-            track="ode",
-            complexity=active_terms,
-            metadata={"threshold": thr},
-        )
-        ev = CandidateEvaluation(
-            equation_id=eq_id,
-            validation_rmse=round(val_rmse, 6),
-            test_rmse=round(val_rmse, 6),
-            ood_rmse=round(ood_rmse, 6) if ood_rmse is not None else None,
-            structural_score=None,
-            physical_status=phys_status,
-            stability_score=1.0,
-            uncertainty={"threshold": thr},
-        )
-        candidates.append(cand)
-        eval_objs.append(ev)
-        eval_records.append({
-            "equation_id": eq_id,
-            "validation_rmse": val_rmse,
-            "complexity": active_terms,
-            "hard_gates_passed": hard_ok,
-            "physical_status": phys_status,
-            "stability_score": 1.0,
-        })
+            ev = CandidateEvaluation(
+                equation_id=eq_id,
+                validation_rmse=round(val_rmse, 6),
+                test_rmse=round(val_rmse, 6),
+                ood_rmse=round(ood_rmse, 6) if ood_rmse is not None else None,
+                structural_score=None,
+                physical_status=phys_status,
+                stability_score=1.0,
+                uncertainty={"threshold": thr},
+            )
+            candidates.append(cand)
+            eval_objs.append(ev)
+            eval_records.append({
+                "equation_id": eq_id,
+                "validation_rmse": val_rmse,
+                "complexity": active_terms,
+                "hard_gates_passed": hard_ok,
+                "physical_status": phys_status,
+                "stability_score": 1.0,
+            })
+            idx += 1
 
     ode_data_scale = max(float(np.std(true_val)), float(np.max(np.abs(true_val))), 1e-30) if true_val.size else 1.0
     chosen = select_best_candidate(

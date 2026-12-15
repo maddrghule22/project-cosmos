@@ -23,16 +23,18 @@ def estimate_decay_constant_weak(t: np.ndarray, x: np.ndarray) -> float:
     return float(-(x[-1] - x[0]) / integral)
 
 
-def _stlsq(A: np.ndarray, b: np.ndarray, threshold: float = 0.05, max_iter: int = 10) -> np.ndarray:
-    """Sequentially Thresholded Least Squares."""
-    xi, _, _, _ = np.linalg.lstsq(A, b, rcond=None)
+def _stlsq(A: np.ndarray, b: np.ndarray, threshold: float = 0.05, alpha: float = 1e-2, max_iter: int = 10) -> np.ndarray:
+    """Ridge-regularized Sequentially Thresholded Least Squares."""
+    n_feat = A.shape[1]
+    xi = np.linalg.solve(A.T @ A + alpha * np.eye(n_feat), A.T @ b)
     for _ in range(max_iter):
         small = np.abs(xi) < threshold
         xi[small] = 0.0
         big = ~small
         if not np.any(big):
             break
-        xi_sub, _, _, _ = np.linalg.lstsq(A[:, big], b, rcond=None)
+        A_sub = A[:, big]
+        xi_sub = np.linalg.solve(A_sub.T @ A_sub + alpha * np.eye(A_sub.shape[1]), A_sub.T @ b)
         xi_new = np.zeros_like(xi)
         xi_new[big] = xi_sub
         if np.allclose(xi, xi_new):

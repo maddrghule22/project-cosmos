@@ -21,5 +21,5 @@ jobs:
           pip install -e .
       - name: Run core tests
         run: pytest tests/validation tests/equations tests/algorithm -q
-      - name: Run 10-seed noise ablation benchmark (CI)
-        run: PYTHONPATH=src python benchmarks/noise_ablation_benchmark.py --ci --seeds 10
+      - name: Run 30-seed strict recovery benchmark with 10pp regression gate
+        run: PYTHONPATH=src python benchmarks/noise_ablation_benchmark.py --suite ci --seeds 30 --noise 0.01 0.03 0.05 --check-baseline benchmarks/baseline.json --max-drop 0.10
