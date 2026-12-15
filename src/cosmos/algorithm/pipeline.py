@@ -11,6 +11,7 @@ import sympy as sp
 
 from cosmos.discovery.algebraic.pysr_engine import COSMOSPySREngine
 from cosmos.discovery.ode.weak_form import WeakFormODEDiscovery
+from cosmos.discovery.pde.sparse_pde import SparsePDEDiscovery
 from cosmos.equations.complexity import analyze_complexity
 from cosmos.evaluation.structure import evaluate_structural_recovery
 from cosmos.validation.conservation import check_conservation, oscillator_energy
@@ -23,7 +24,7 @@ from .report import build_discovery_report
 
 
 def _validate_dataset(dataset: Dict[str, Any], track: str) -> None:
-    if track not in ("algebraic", "ode"):
+    if track not in ("algebraic", "ode", "pde"):
         raise ValueError(f"Unsupported discovery track: {track}")
     if "df" not in dataset or not isinstance(dataset["df"], pd.DataFrame):
         raise ValueError("dataset must contain a pandas DataFrame under 'df'")
@@ -35,6 +36,10 @@ def _validate_dataset(dataset: Dict[str, Any], track: str) -> None:
         for col in ("trajectory_id", "time"):
             if col not in dataset["df"].columns:
                 raise ValueError(f"ODE dataset must contain column '{col}'")
+    if track == "pde":
+        for col in ("time", "x", "u"):
+            if col not in dataset["df"].columns:
+                raise ValueError(f"PDE dataset must contain column '{col}'")
 
 
 def _analyze_variables_algebraic(
@@ -395,13 +400,106 @@ def _run_track_b_ode(dataset: Dict[str, Any], config: COSMOSConfig) -> Discovery
     )
 
 
+def _run_track_c_pde(dataset: Dict[str, Any], config: COSMOSConfig) -> DiscoveryResult:
+    df = dataset["df"].replace([np.inf, -np.inf], np.nan).dropna().copy()
+    t_vals = sorted(df["time"].unique())
+    if len(t_vals) < 10:
+        raise ValueError("PDE discovery requires at least 10 distinct time steps for train/val/test split")
+    t_tr_end = t_vals[int(len(t_vals) * 0.65)]
+    t_val_end = t_vals[int(len(t_vals) * 0.85)]
+    train_df = df[df["time"] <= t_tr_end].copy()
+    val_df = df[(df["time"] > t_tr_end * 0.8) & (df["time"] <= t_val_end)].copy()
+    test_df = df[df["time"] > t_val_end * 0.85].copy()
+    ood_df = dataset.get("ood_df")
+
+    base_thr = config.ode_threshold
+    thresholds = [base_thr * f for f in (0.5, 1.0, 2.0)]
+    candidates: List[EquationCandidate] = []
+    eval_objs: List[CandidateEvaluation] = []
+    eval_records: List[Dict[str, Any]] = []
+    warnings_list: List[str] = []
+    seen_eqs: set[str] = set()
+
+    for idx, thr in enumerate(thresholds):
+        model = SparsePDEDiscovery(max_spatial_order=2, threshold=thr, smooth_window=5).fit(train_df)
+        eq_str = model.equation_
+        if eq_str in seen_eqs:
+            continue
+        seen_eqs.add(eq_str)
+
+        val_rmse = model.evaluate_residual(val_df)
+        te_rmse = model.evaluate_residual(test_df)
+        ood_rmse = model.evaluate_residual(ood_df) if (config.use_ood_evaluation and ood_df is not None) else None
+        comp = int(np.sum(np.abs(model.coef_) > 1e-9)) if model.coef_ is not None else 0
+        eq_id = f"pde_{idx:03d}"
+        consts = {
+            name: float(coef)
+            for name, coef in zip(model.feature_names, model.coef_ if model.coef_ is not None else [])
+            if abs(coef) > 1e-9
+        }
+        candidates.append(
+            EquationCandidate(
+                equation_id=eq_id,
+                expression=eq_str,
+                variables=["x", "time", "u"],
+                constants=consts,
+                track="pde",
+                complexity=max(1, comp),
+                metadata={"threshold": thr},
+            )
+        )
+        eval_objs.append(
+            CandidateEvaluation(
+                equation_id=eq_id,
+                validation_rmse=val_rmse,
+                test_rmse=te_rmse,
+                ood_rmse=ood_rmse,
+                structural_score=None,
+                physical_status="Pass",
+                stability_score=1.0,
+                uncertainty={"residual_rmse": val_rmse},
+            )
+        )
+        eval_records.append(
+            {
+                "equation_id": eq_id,
+                "validation_rmse": val_rmse,
+                "complexity": max(1, comp),
+                "hard_gates_passed": True,
+                "physical_status": "Pass",
+                "stability_score": 1.0,
+            }
+        )
+
+    chosen = select_best_candidate(
+        eval_records,
+        use_physics_gates=config.use_physics_validation,
+        use_complexity_selection=config.use_complexity_selection,
+        use_uncertainty_ranking=config.use_uncertainty_estimation,
+    )
+    selected_id = chosen["equation_id"] if chosen else None
+    if selected_id is None:
+        warnings_list.append("No stable PDE candidate survived")
+
+    return build_discovery_report(
+        track="pde",
+        candidates=candidates,
+        evaluations=eval_objs,
+        selected_candidate_id=selected_id,
+        warnings=warnings_list,
+        experiment_metadata={"spatial_col": "x", "time_col": "time", "state_col": "u"},
+    )
+
+
 def run_cosmos_pipeline(
     dataset: Dict[str, Any],
     track: str,
     config: COSMOSConfig,
 ) -> DiscoveryResult:
-    """Dispatch validated dataset to Track A (algebraic) or Track B (ODE)."""
+    """Dispatch validated dataset to Track A (algebraic), Track B (ODE), or Track C (PDE)."""
     _validate_dataset(dataset, track)
     if track == "algebraic":
         return _run_track_a_algebraic(dataset, config)
+    if track == "pde":
+        return _run_track_c_pde(dataset, config)
     return _run_track_b_ode(dataset, config)

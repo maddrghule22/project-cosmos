@@ -127,6 +127,48 @@ ALGEBRAIC_LAWS: Dict[str, AlgebraicLawSpec] = {
         "L24_hawking_evaporation_time", "Black Hole Evaporation Time (t ~ M^3)", "Quantum Gravity / Black Hole", "2.6654e-24*mass_kg**3", ["mass_kg"], {"mass_kg": (1e11, 1e13)}, ["square"],
         lambda d: 2.665437e-24 * (d["mass_kg"] ** 3),
     ),
+    # --- Nanotechnology & Nanoscale Physics (L25 - L31) ---
+    "L25_quantum_dot_brus": AlgebraicLawSpec(
+        "L25_quantum_dot_brus", "Quantum Dot Bandgap (Brus Equation)", "Nanotechnology", "2.0 + 1.5/R**2 - 0.5/R", ["R"], {"R": (1.0, 6.0)}, ["square"],
+        lambda d: 2.0 + 1.5 / (d["R"] ** 2) - 0.5 / d["R"],
+    ),
+    "L26_casimir_force": AlgebraicLawSpec(
+        "L26_casimir_force", "Casimir Nanoscale Force (F/A ~ -1/d^4)", "Nanotechnology", "-1.0/d**4", ["d"], {"d": (0.8, 3.0)}, ["square"],
+        lambda d: -1.0 / (d["d"] ** 4),
+    ),
+    "L27_lennard_jones": AlgebraicLawSpec(
+        "L27_lennard_jones", "Lennard-Jones Interatomic Potential", "Nanotechnology", "4*((1/r)**12 - (1/r)**6)", ["r"], {"r": (1.0, 2.5)}, ["square"],
+        lambda d: 4.0 * ((1.0 / d["r"]) ** 12 - (1.0 / d["r"]) ** 6),
+    ),
+    "L28_gibbs_thomson_nano": AlgebraicLawSpec(
+        "L28_gibbs_thomson_nano", "Nanoparticle Melting Point Depression", "Nanotechnology", "1000*(1 - 0.8/d)", ["d"], {"d": (2.0, 20.0)}, ["square"],
+        lambda d: 1000.0 * (1.0 - 0.8 / d["d"]),
+    ),
+    "L29_scherrer_crystallite": AlgebraicLawSpec(
+        "L29_scherrer_crystallite", "Scherrer Nanocrystallite Size", "Nanotechnology", "0.9*lam/(beta*cos(theta))", ["lam", "beta", "theta"], {"lam": (0.1, 0.2), "beta": (0.01, 0.05), "theta": (0.1, 0.8)}, ["cos"],
+        lambda d: 0.9 * d["lam"] / (d["beta"] * np.cos(d["theta"])),
+    ),
+    "L30_fowler_nordheim": AlgebraicLawSpec(
+        "L30_fowler_nordheim", "Fowler-Nordheim Nanotip Field Emission", "Nanotechnology", "E**2*exp(-2/E)", ["E"], {"E": (0.5, 4.0)}, ["square", "exp"],
+        lambda d: (d["E"] ** 2) * np.exp(-2.0 / d["E"]),
+    ),
+    "L31_knudsen_diffusion": AlgebraicLawSpec(
+        "L31_knudsen_diffusion", "Knudsen Nanopore Diffusion", "Nanotechnology", "d_p*sqrt(T/M)/3", ["d_p", "T", "M"], {"d_p": (1.0, 10.0), "T": (200.0, 500.0), "M": (2.0, 44.0)}, ["sqrt"],
+        lambda d: d["d_p"] * np.sqrt(d["T"] / d["M"]) / 3.0,
+    ),
+    # --- Cosmology & Relativistic Astrophysics (L32 - L34) ---
+    "L32_relativistic_doppler": AlgebraicLawSpec(
+        "L32_relativistic_doppler", "Relativistic Doppler Redshift", "Astrophysics", "sqrt((1 + beta)/(1 - beta)) - 1", ["beta"], {"beta": (0.05, 0.85)}, ["sqrt"],
+        lambda d: np.sqrt((1.0 + d["beta"]) / (1.0 - d["beta"])) - 1.0,
+    ),
+    "L33_friedmann_hubble": AlgebraicLawSpec(
+        "L33_friedmann_hubble", "Friedmann Cosmological Expansion", "Astrophysics", "sqrt(rho + lambda_c)", ["rho", "lambda_c"], {"rho": (0.1, 5.0), "lambda_c": (0.1, 2.0)}, ["sqrt"],
+        lambda d: np.sqrt(d["rho"] + d["lambda_c"]),
+    ),
+    "L34_tully_fisher": AlgebraicLawSpec(
+        "L34_tully_fisher", "Tully-Fisher Galactic Scaling (L ~ v^4)", "Astrophysics", "0.5*v**4", ["v"], {"v": (1.0, 5.0)}, ["square"],
+        lambda d: 0.5 * (d["v"] ** 4),
+    ),
 }
 
 ODE_LAWS: Dict[str, ODELawSpec] = {
@@ -161,6 +203,10 @@ ODE_LAWS: Dict[str, ODELawSpec] = {
     "D08_coupled_linear": ODELawSpec(
         "D08_coupled_linear", "Coupled Linear System", "dx/dt = -0.5*x + y; dy/dt = -x - 0.2*y", ["x", "y"],
         [[1.0, 0.0], [0.0, 1.5], [1.0, -1.0]], 10.0, lambda t, y: [-0.5 * y[0] + y[1], -y[0] - 0.2 * y[1]],
+    ),
+    "D09_pulsar_spindown": ODELawSpec(
+        "D09_pulsar_spindown", "Pulsar Magnetic Dipole Spin-Down", "domega/dt = -0.2*omega^3", ["omega"],
+        [[2.0], [3.0], [4.0]], 6.0, lambda t, y: [-0.2 * (y[0] ** 3)],
     ),
 }
 

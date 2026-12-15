@@ -130,6 +130,7 @@ def _score_catalog_match(
     has_sqrt: bool,
     has_pow2: bool,
     has_pow3: bool = False,
+    has_pow4: bool = False,
 ) -> int:
     ceq = str(getattr(spec, "equation", "")).lower()
     cname = str(getattr(spec, "name", "")).lower()
@@ -149,6 +150,8 @@ def _score_catalog_match(
         score += 2
     if has_pow3 == ("**3" in ceq or "^3" in ceq):
         score += 2
+    if has_pow4 == ("**4" in ceq or "^4" in ceq):
+        score += 3
     if target_lower and target_lower not in ("y", "target", "output"):
         for token in target_lower.replace("_", " ").split():
             if len(token) >= 3 and (token in cname or token in cid):
@@ -203,6 +206,13 @@ def _identify_ode_law(expression: str, variables: List[str]) -> Dict[str, str]:
             "dx/dt = r*x*(1 - x/K)",
             "Self-limiting growth toward carrying capacity K.",
         )
+    if "omega^3" in compact or "omega**3" in compact:
+        return _law(
+            "Pulsar Magnetic Dipole Spin-Down Law",
+            "Astrophysics / Relativistic Magnetosphere ODE",
+            "domega/dt = -k * omega^3",
+            "Rotational angular frequency decays via magnetic dipole radiation torque.",
+        )
     if len(variables) == 2 and "v" in vset and "x" in vset:
         if "*v" in compact.split(";")[-1]:
             return _law(
@@ -239,6 +249,63 @@ def _identify_ode_law(expression: str, variables: List[str]) -> Dict[str, str]:
     )
 
 
+def _identify_pde_law(expression: str) -> Dict[str, str]:
+    compact = expression.lower().replace(" ", "")
+    has_ux = "du/dx" in compact
+    has_uxx = "d2u/dx2" in compact
+    has_uyy = "d2u/dy2" in compact
+    has_uux = "u*du/dx" in compact
+    has_u2 = "u^2" in compact or "u**2" in compact
+    if has_uxx and has_uyy:
+        return _law(
+            "2D Heat / Reaction-Diffusion PDE",
+            "2D Spatiotemporal Parabolic PDE",
+            "du/dt = alpha * (d2u/dx2 + d2u/dy2)",
+            "Two-dimensional spatial diffusion / Laplacian evolution.",
+        )
+    if has_uux and has_uxx:
+        return _law(
+            "Viscous Burgers' Equation",
+            "Nonlinear Advection-Diffusion PDE",
+            "du/dt = -u * du/dx + nu * d2u/dx2",
+            "Nonlinear convective steepening balanced by viscous diffusion.",
+        )
+    if has_uxx and has_u2:
+        return _law(
+            "Fisher-KPP Reaction-Diffusion Equation",
+            "Nonlinear Reaction-Diffusion PDE",
+            "du/dt = D * d2u/dx2 + r * u * (1 - u)",
+            "Spatial diffusion coupled with logistic reaction growth.",
+        )
+    if has_ux and has_uxx:
+        return _law(
+            "Advection-Diffusion Equation",
+            "Linear Transport PDE",
+            "du/dt = -c * du/dx + D * d2u/dx2",
+            "Combined directional transport and diffusive spreading.",
+        )
+    if has_uxx:
+        return _law(
+            "1D Heat / Diffusion Equation",
+            "Parabolic Linear PDE",
+            "du/dt = alpha * d2u/dx2",
+            "Thermal or concentration diffusion proportional to spatial curvature.",
+        )
+    if has_ux:
+        return _law(
+            "1D Linear Advection Equation",
+            "Hyperbolic Transport PDE",
+            "du/dt = -c * du/dx",
+            "Pure wave/quantity transport at constant speed c.",
+        )
+    return _law(
+        "Partial Differential Equation (PDE)",
+        "Spatiotemporal PDE",
+        expression,
+        "Discovered spatiotemporal governing PDE.",
+    )
+
+
 def identify_scientific_law(
     expression: str,
     variables: List[str],
@@ -248,6 +315,8 @@ def identify_scientific_law(
     """Classify a discovered expression into a named physical or mathematical law."""
     if track == "ode":
         return _identify_ode_law(expression, variables)
+    if track == "pde":
+        return _identify_pde_law(expression)
 
     vset = {v.lower() for v in variables}
     tlow = target_name.lower()
@@ -283,6 +352,7 @@ def identify_scientific_law(
     has_div = len(denom_vars_raw) > 0
     has_pow2 = ("**2" in expr_str or "square(" in expr_low)
     has_pow3 = ("**3" in expr_str or "cube(" in expr_low)
+    has_pow4 = ("**4" in expr_str)
 
     # ------------------------------------------------------------------
     # Named Physical Laws (checked with both raw & normalized signatures)
@@ -487,7 +557,7 @@ def identify_scientific_law(
             best = max(
                 matches,
                 key=lambda cand: _score_catalog_match(
-                    cand, tlow, has_div, has_sin_cos, has_exp, has_log, has_sqrt, has_pow2, has_pow3
+                    cand, tlow, has_div, has_sin_cos, has_exp, has_log, has_sqrt, has_pow2, has_pow3, has_pow4
                 ),
             )
             return _law(

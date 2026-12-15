@@ -10,6 +10,8 @@ import sympy as sp
 
 from cosmos.algorithm import COSMOSConfig, cosmos_discover, format_report_markdown
 from cosmos.discovery.ode.weak_form import WeakFormODEDiscovery
+from cosmos.discovery.advanced import ImplicitEquationDiscovery, SparsePDE2DDiscovery, SparseSDEDiscovery
+from cosmos.discovery.pde import PDE_LAWS, sample_pde_law
 from cosmos.equations.law_identifier import identify_scientific_law
 from cosmos.generators.law_library import (
     ALGEBRAIC_LAWS,
@@ -17,7 +19,21 @@ from cosmos.generators.law_library import (
     sample_algebraic_law,
     sample_ode_law,
 )
-from cosmos.validation import ACCELERATION, FORCE, LENGTH, MASS, TIME, VELOCITY
+from cosmos.validation.dimensions import (
+    ACCELERATION,
+    CAPACITANCE,
+    CURRENT,
+    ENERGY,
+    FORCE,
+    LENGTH,
+    MASS,
+    MOMENTUM,
+    RESISTANCE,
+    TEMPERATURE,
+    TIME,
+    VELOCITY,
+    VOLTAGE,
+)
 from cosmos.validation.validation_engine import PhysicsValidationEngine
 
 st.set_page_config(
@@ -57,10 +73,17 @@ with st.sidebar:
     st.markdown("**Built-in Law Coverage**")
     st.write(f"- Algebraic & Physics Laws: **{len(ALGEBRAIC_LAWS)}**")
     st.write(f"- ODE Dynamical Systems: **{len(ODE_LAWS)}**")
+    st.write(f"- PDE Dynamical Systems: **{len(PDE_LAWS)}**")
     st.divider()
     use_var_screen = st.toggle("Variable Screening (MI)", value=True)
     use_complexity = st.toggle("Pareto Complexity Selection", value=True)
+    use_uncertainty = st.toggle("Uncertainty & Stability Ranking", value=True)
     use_physics = st.toggle("Physics Validation Gates", value=True)
+    use_ood = st.toggle("OOD Extrapolation Evaluation", value=True)
+    with st.expander("Advanced Model Parameters"):
+        max_size = st.slider("Max Complexity (maxsize)", 8, 30, 16, 2)
+        max_depth = st.slider("Max Tree Depth (maxdepth)", 3, 10, 6, 1)
+        screen_thr = st.slider("Variable Screening Threshold", 0.01, 0.30, 0.05, 0.01)
 
 
 def _eval_expr(expr_str: str, df_in: pd.DataFrame, cols: list[str]) -> np.ndarray:
@@ -101,12 +124,32 @@ def _render_algebraic_results(res, work_df: pd.DataFrame, input_cols: list[str],
         st.markdown(f"**COSMOS Discovered Law:** `{target_label} = {sel_c.expression}`")
         st.latex(f"{sp.latex(sp.Symbol(target_label))} = {sp.latex(sp.sympify(sel_c.expression, locals=sym_locals))}")
 
-    m1, m2, m3, m4, m5 = st.columns(5)
+    m1, m2, m3, m4, m5, m6 = st.columns(6)
     m1.metric("Complexity", sel_c.complexity)
     m2.metric("Validation RMSE", f"{sel_e.validation_rmse:.4g}")
     m3.metric("Test RMSE", f"{sel_e.test_rmse:.4g}")
-    m4.metric("Stability", f"{sel_e.stability_score:.2f}")
-    m5.metric("Physics", sel_e.physical_status)
+    m4.metric("OOD RMSE", f"{sel_e.ood_rmse:.4g}" if sel_e.ood_rmse is not None else "N/A")
+    m5.metric("Stability", f"{sel_e.stability_score:.2f}")
+    m6.metric("Physics", sel_e.physical_status)
+
+    if res.warnings:
+        st.warning(" | ".join(res.warnings))
+
+    # Variable Importance & Uncertainty Summary
+    var_scores = res.experiment_metadata.get("variable_report", {}).get("scores", {})
+    if var_scores:
+        vs_df = pd.DataFrame([{"Variable": k, "Importance": v} for k, v in var_scores.items()])
+        vc1, vc2 = st.columns([2, 1])
+        vc1.altair_chart(
+            alt.Chart(vs_df)
+            .mark_bar(color="#2563eb")
+            .encode(x=alt.X("Importance:Q", scale=alt.Scale(domain=[0, 1])), y=alt.Y("Variable:N", sort="-x"), tooltip=["Variable", "Importance"])
+            .properties(title="Variable Screening Importance (MI + RF)", height=max(140, 28 * len(vs_df))),
+            use_container_width=True,
+        )
+        if sel_e.uncertainty:
+            vc2.markdown("**Uncertainty & Bootstrap CI**")
+            vc2.json(sel_e.uncertainty)
 
     # Interactive Altair Fit & Pareto Charts
     eval_map = {e.equation_id: e for e in res.evaluations}
@@ -159,7 +202,7 @@ def _render_algebraic_results(res, work_df: pd.DataFrame, input_cols: list[str],
 
     st.dataframe(cand_df, use_container_width=True)
 
-    d1, d2 = st.columns(2)
+    d1, d2, d3 = st.columns(3)
     d1.download_button(
         "Download Markdown Report",
         data=format_report_markdown(res),
@@ -173,21 +216,30 @@ def _render_algebraic_results(res, work_df: pd.DataFrame, input_cols: list[str],
             "variables": sel_c.variables,
             "validation_rmse": sel_e.validation_rmse,
             "test_rmse": sel_e.test_rmse,
+            "ood_rmse": sel_e.ood_rmse,
             "physics_status": sel_e.physical_status,
+            "uncertainty": sel_e.uncertainty,
             "candidates": cand_df.to_dict(orient="records"),
         }, indent=2),
         file_name="cosmos_discovery_report.json",
         mime="application/json",
+    )
+    d3.download_button(
+        "Download Candidates CSV",
+        data=cand_df.to_csv(index=False),
+        file_name="cosmos_candidates.csv",
+        mime="text/csv",
     )
 
 
 st.title("COSMOS Studio — Scientific Equation Discovery")
 st.caption("Discover equations. Understand systems. Validate scientific evidence.")
 
-tab0, tab1, tab2, tab3, tab4 = st.tabs([
+tab0, tab1, tab2, tab_pde, tab3, tab4 = st.tabs([
     "📁 Upload CSV & Discover Law",
     f"📐 {len(ALGEBRAIC_LAWS)}-Law Algebraic & Physics Lab",
     f"🌀 {len(ODE_LAWS)}-System ODE Dynamical Lab",
+    f"🌊 {len(PDE_LAWS)}-System PDE Dynamical Lab",
     "🛡️ Physics Validation Lab",
     "📊 Benchmarks & Figures",
 ])
@@ -201,7 +253,18 @@ with tab0:
         st.write(f"**Dataset:** `{uploaded.name}` — `{len(raw_df)}` rows × `{raw_df.shape[1]}` columns")
         st.dataframe(raw_df.head(10), use_container_width=True)
 
-        mode = st.radio("Discovery Track", ["Algebraic Law: y = f(X)", "Differential Equation (ODE): dx/dt = F(x)"], horizontal=True)
+        mode = st.radio(
+            "Discovery Track",
+            [
+                "Algebraic Law: y = f(X)",
+                "Differential Equation (ODE): dx/dt = F(x)",
+                "Partial Differential Equation (PDE): du/dt = F(u, du/dx, d2u/dx2)",
+                "2D PDE: du/dt = F(u, dx, dy)",
+                "Stochastic (SDE): dx = f(x)dt + sigma*dW",
+                "Implicit Law: f(X) = 0",
+            ],
+            horizontal=True,
+        )
         numeric_cols = list(raw_df.select_dtypes(include=[np.number]).columns)
 
         if mode.startswith("Algebraic"):
@@ -229,6 +292,7 @@ with tab0:
                     ["square", "sin", "cos", "exp", "log", "sqrt"],
                     default=preset_ops,
                 )
+                use_ood_split = st.checkbox("Hold out top 15% domain tail for OOD Extrapolation test", value=True)
                 if st.button("Discover Algebraic Law from CSV", type="primary"):
                     if not input_cols:
                         st.error("Please select at least one input column.")
@@ -243,18 +307,28 @@ with tab0:
                             st.error("No finite rows remain after removing NaN/Inf values.")
                         else:
                             with st.spinner("Running COSMOS 9-stage discovery pipeline..."):
+                                ds_payload: dict[str, pd.DataFrame] = {"df": work_df}
+                                if use_ood and use_ood_split and len(work_df) >= 30:
+                                    sorted_df = work_df.sort_values(input_cols[0]).reset_index(drop=True)
+                                    cut = max(10, int(len(sorted_df) * 0.85))
+                                    ds_payload = {"df": sorted_df.iloc[:cut].copy(), "ood_df": sorted_df.iloc[cut:].copy()}
                                 cfg = COSMOSConfig(
                                     **profile_cfg,
+                                    maxsize=max_size,
+                                    maxdepth=max_depth,
+                                    variable_screening_threshold=screen_thr,
                                     unary_operators=ops_csv or ["square"],
                                     use_variable_screening=use_var_screen,
                                     use_complexity_selection=use_complexity,
+                                    use_uncertainty_estimation=use_uncertainty,
                                     use_physics_validation=use_physics,
+                                    use_ood_evaluation=use_ood,
                                     domain_variable=input_cols[0],
                                     domain_range=(float(work_df[input_cols[0]].min()), float(work_df[input_cols[0]].max())),
                                 )
-                                res = cosmos_discover({"df": work_df}, track="algebraic", config=cfg)
+                                res = cosmos_discover(ds_payload, track="algebraic", config=cfg)
                             _render_algebraic_results(res, work_df, input_cols, target_col)
-        else:
+        elif mode.startswith("Differential"):
             oc1, oc2, oc3 = st.columns(3)
             time_col = oc1.selectbox("Time Column", numeric_cols, index=0)
             traj_opts = ["(Single Trajectory)"] + [c for c in raw_df.columns if c != time_col]
@@ -288,6 +362,77 @@ with tab0:
                         ode_law = identify_scientific_law(eq_joined, state_cols, track="ode")
                         st.info(f"**Identified Dynamical Law:** {ode_law['law_name']} ({ode_law['law_family']}) — {ode_law['description']}")
                         st.code("\n".join(eqs), language="text")
+        else:
+            if len(numeric_cols) < 3:
+                st.error("PDE discovery requires at least 3 numeric columns (time, spatial coordinate, state u).")
+            else:
+                pc1, pc2, pc3 = st.columns(3)
+                p_time = pc1.selectbox("Time Column (t)", numeric_cols, index=0, key="pde_t")
+                p_space_cands = [c for c in numeric_cols if c != p_time]
+                p_space = pc2.selectbox("Spatial Column (x)", p_space_cands, index=0, key="pde_x")
+                p_state_cands = [c for c in p_space_cands if c != p_space]
+                p_state = pc3.selectbox("Field Variable (u)", p_state_cands, index=0, key="pde_u")
+                thr_pde = st.slider("STLSQ Sparsity Threshold", 0.01, 0.50, 0.05, 0.01, key="csv_pde_thr")
+                if st.button("Discover Governing PDE from CSV", type="primary"):
+                    with st.spinner("Running Sparse STLSQ PDE Discovery..."):
+                        pde_df = (
+                            raw_df[[p_time, p_space, p_state]]
+                            .replace([np.inf, -np.inf], np.nan)
+                            .dropna()
+                            .rename(columns={p_time: "time", p_space: "x", p_state: "u"})
+                        )
+                        res_pde = cosmos_discover({"df": pde_df}, track="pde", config=COSMOSConfig(ode_threshold=thr_pde))
+                        sel_c = next(c for c in res_pde.candidates if c.equation_id == res_pde.selected_candidate_id)
+                        sel_e = next(e for e in res_pde.evaluations if e.equation_id == res_pde.selected_candidate_id)
+                        pde_law = identify_scientific_law(sel_c.expression, ["x", "time", "u"], track="pde")
+                        st.info(f"**Identified PDE:** {pde_law['law_name']} ({pde_law['law_family']}) — {pde_law['description']}")
+                        st.code(sel_c.expression, language="text")
+                        m1, m2, m3 = st.columns(3)
+                        m1.metric("Active PDE Terms", sel_c.complexity)
+                        m2.metric("Validation Residual RMSE", f"{sel_e.validation_rmse:.4g}")
+                        m3.metric("Test Residual RMSE", f"{sel_e.test_rmse:.4g}")
+        elif mode.startswith("2D PDE"):
+            if len(numeric_cols) < 4:
+                st.error("2D PDE discovery requires 4 numeric columns (time, x, y, u).")
+            else:
+                c1, c2, c3, c4 = st.columns(4)
+                p2_t = c1.selectbox("Time (t)", numeric_cols, index=0, key="p2_t")
+                p2_x = c2.selectbox("X Coord", numeric_cols, index=1, key="p2_x")
+                p2_y = c3.selectbox("Y Coord", numeric_cols, index=2, key="p2_y")
+                p2_u = c4.selectbox("Field (u)", numeric_cols, index=3, key="p2_u")
+                thr_p2 = st.slider("STLSQ Threshold", 0.01, 0.50, 0.05, 0.01, key="p2_thr")
+                if st.button("Discover 2D PDE from CSV", type="primary"):
+                    df_p2 = raw_df[[p2_t, p2_x, p2_y, p2_u]].replace([np.inf, -np.inf], np.nan).dropna()
+                    df_p2.columns = ["time", "x", "y", "u"]
+                    m2d = SparsePDE2DDiscovery(threshold=thr_p2).fit(df_p2)
+                    st.code(m2d.equation_, language="text")
+                    st.metric("Residual RMSE", f"{m2d.residual_rmse_:.4g}")
+        elif mode.startswith("Stochastic"):
+            if len(numeric_cols) < 2:
+                st.error("SDE discovery requires time and state columns.")
+            else:
+                sc1, sc2 = st.columns(2)
+                s_t = sc1.selectbox("Time (t)", numeric_cols, index=0, key="sde_t")
+                s_x = sc2.selectbox("State (x)", [c for c in numeric_cols if c != s_t], index=0, key="sde_x")
+                thr_sde = st.slider("Drift Sparsity Threshold", 0.01, 0.50, 0.05, 0.01, key="sde_thr")
+                if st.button("Discover SDE from CSV", type="primary"):
+                    df_sde = raw_df[[s_t, s_x]].replace([np.inf, -np.inf], np.nan).dropna()
+                    msde = SparseSDEDiscovery(degree=2, threshold=thr_sde).fit(df_sde, time_col=s_t, state_col=s_x)
+                    st.code(msde.equation_, language="text")
+                    m1, m2 = st.columns(2)
+                    m1.metric("Diffusion Sigma", f"{msde.diffusion_sigma_:.4g}")
+                    m2.metric("Drift RMSE", f"{msde.residual_rmse_:.4g}")
+        elif mode.startswith("Implicit"):
+            imp_cols = st.multiselect("Columns in f(X) = 0", numeric_cols, default=numeric_cols[:2], key="imp_cols")
+            imp_deg = st.slider("Polynomial Degree", 1, 3, 2, 1, key="imp_deg")
+            if st.button("Discover Implicit Law from CSV", type="primary"):
+                if len(imp_cols) < 2:
+                    st.error("Select at least 2 columns.")
+                else:
+                    df_imp = raw_df[imp_cols].replace([np.inf, -np.inf], np.nan).dropna()
+                    mimp = ImplicitEquationDiscovery(degree=imp_deg, threshold=0.05).fit(df_imp, imp_cols)
+                    st.code(mimp.equation_, language="text")
+                    st.metric("Nullspace Residual RMSE", f"{mimp.residual_rmse_:.4g}")
     else:
         st.info("Upload a `.csv` file above to discover its governing algebraic law or differential equation.")
 
@@ -310,10 +455,15 @@ with tab1:
             df_law, spec = sample_algebraic_law(sel_law_id, n_samples=n_pts_l, noise_level=noise_l, n_dummy=n_dum_l, seed=42)
             cfg = COSMOSConfig(
                 **profile_cfg,
+                maxsize=max_size,
+                maxdepth=max_depth,
+                variable_screening_threshold=screen_thr,
                 unary_operators=spec.unary_operators,
                 use_variable_screening=use_var_screen,
                 use_complexity_selection=use_complexity,
+                use_uncertainty_estimation=use_uncertainty,
                 use_physics_validation=use_physics,
+                use_ood_evaluation=use_ood,
                 ground_truth=spec.equation,
                 domain_variable=spec.variables[0],
                 domain_range=spec.domain[spec.variables[0]],
@@ -373,16 +523,70 @@ with tab2:
         else:
             st.altair_chart(traj_chart, use_container_width=True)
 
+with tab_pde:
+    st.subheader(f"Test Across {len(PDE_LAWS)} Partial Differential Equations (PDEs)")
+    pde_labels = {k: f"{v.law_id} — {v.name}: {v.equation}" for k, v in PDE_LAWS.items()}
+    sel_pde_id = st.selectbox("Select PDE System", list(PDE_LAWS.keys()), format_func=lambda k: pde_labels[k])
+    pc1, pc2 = st.columns(2)
+    noise_pde = pc1.slider("Measurement Noise", 0.0, 0.05, 0.005, 0.005, key="lib_pde_noise")
+    thr_pde_lab = pc2.slider("STLSQ Threshold", 0.01, 0.30, 0.05, 0.01, key="lib_pde_thr")
+
+    if st.button("Run Sparse PDE Discovery", type="primary"):
+        with st.spinner(f"Discovering {PDE_LAWS[sel_pde_id].name}..."):
+            df_pde, p_spec = sample_pde_law(sel_pde_id, noise_level=noise_pde, seed=42)
+            res_p = cosmos_discover({"df": df_pde}, track="pde", config=COSMOSConfig(ode_threshold=thr_pde_lab))
+        sel_c = next(c for c in res_p.candidates if c.equation_id == res_p.selected_candidate_id)
+        sel_e = next(e for e in res_p.evaluations if e.equation_id == res_p.selected_candidate_id)
+        pde_law = identify_scientific_law(sel_c.expression, ["x", "time", "u"], track="pde")
+        st.info(f"**Identified PDE:** {pde_law['law_name']} ({pde_law['law_family']}) — {pde_law['description']}")
+        c1, c2 = st.columns(2)
+        c1.markdown("**Ground-Truth PDE:**")
+        c1.code(p_spec.equation)
+        c2.markdown("**COSMOS Discovered PDE:**")
+        c2.code(sel_c.expression)
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Active PDE Terms", sel_c.complexity)
+        m2.metric("Validation Residual RMSE", f"{sel_e.validation_rmse:.4g}")
+        m3.metric("Test Residual RMSE", f"{sel_e.test_rmse:.4g}")
+
+        heatmap = (
+            alt.Chart(df_pde)
+            .mark_rect()
+            .encode(
+                x=alt.X("time:O", title="Time (t)", axis=alt.Axis(labels=False, ticks=False)),
+                y=alt.Y("x:O", title="Space (x)", sort="descending", axis=alt.Axis(labels=False, ticks=False)),
+                color=alt.Color("u:Q", scale=alt.Scale(scheme="viridis"), title="u(x,t)"),
+                tooltip=["time", "x", "u"],
+            )
+            .properties(title=f"Spatiotemporal Field u(x, t) — {p_spec.name}", height=300)
+        )
+        st.altair_chart(heatmap, use_container_width=True)
+
+
 with tab3:
     st.subheader("Physics-Informed Validation Engine")
-    lhs = st.selectbox("LHS Quantity", ["F (Force)", "a (Acceleration)", "x (Length)"])
+    lhs = st.selectbox("LHS Quantity", ["F (Force)", "a (Acceleration)", "E (Energy)", "v (Velocity)", "p (Momentum)", "V (Voltage)", "T (Temperature)", "x (Length)"])
     rhs = st.text_input("Candidate RHS Expression", value="m * a")
     dom_min, dom_max = st.slider("Evaluation Domain for x", -10.0, 10.0, (-3.0, 3.0))
 
     if st.button("Validate Candidate Equation"):
         eng = PhysicsValidationEngine()
         lhs_sym = lhs.split()[0]
-        dims = {"F": FORCE, "m": MASS, "a": ACCELERATION, "v": VELOCITY, "x": LENGTH, "t": TIME}
+        dims = {
+            "F": FORCE,
+            "m": MASS,
+            "a": ACCELERATION,
+            "v": VELOCITY,
+            "x": LENGTH,
+            "t": TIME,
+            "E": ENERGY,
+            "p": MOMENTUM,
+            "V": VOLTAGE,
+            "I": CURRENT,
+            "R": RESISTANCE,
+            "C": CAPACITANCE,
+            "T": TEMPERATURE,
+        }
         rep = eng.validate_equation(
             rhs_expr=rhs, lhs_symbol=lhs_sym, symbol_dims=dims,
             domain_variable="x", domain_range=(dom_min, dom_max),
