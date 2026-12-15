@@ -72,7 +72,10 @@ def _analyze_variables_algebraic(
 def _eval_algebraic_expr(expr_str: str, df_X: pd.DataFrame) -> np.ndarray:
     vars_list = list(df_X.columns)
     syms = [sp.Symbol(v) for v in vars_list]
-    expr = sp.sympify(expr_str, locals={v: s for v, s in zip(vars_list, syms)})
+    sym_locals: Dict[str, Any] = {v: s for v, s in zip(vars_list, syms)}
+    sym_locals["inv"] = lambda z: 1 / z
+    sym_locals["square"] = lambda z: z**2
+    expr = sp.sympify(expr_str, locals=sym_locals)
     fn = sp.lambdify(syms, expr, modules=["numpy"])
     args = [df_X[v].to_numpy(dtype=float) for v in vars_list]
     with np.errstate(all="ignore"):
@@ -115,7 +118,9 @@ def _run_track_a_algebraic(dataset: Dict[str, Any], config: COSMOSConfig) -> Dis
     # Stage 4: Candidate discovery across independent seeds (use SymPy-safe aliases)
     safe_cols = [f"x_var_{i}" for i in range(len(selected_cols))]
     safe_to_orig = {sp.Symbol(sc): sp.Symbol(oc) for sc, oc in zip(safe_cols, selected_cols)}
-    orig_locals = {oc: sp.Symbol(oc) for oc in selected_cols}
+    orig_locals: Dict[str, Any] = {oc: sp.Symbol(oc) for oc in selected_cols}
+    orig_locals["inv"] = lambda z: 1 / z
+    orig_locals["square"] = lambda z: z**2
 
     raw_exprs: List[Tuple[int, str, int]] = []
     for seed in config.seeds:
@@ -247,11 +252,13 @@ def _run_track_a_algebraic(dataset: Dict[str, Any], config: COSMOSConfig) -> Dis
         })
 
     # Stage 9: 3-layer selection
+    y_data_scale = max(float(np.std(y_val)), float(np.max(np.abs(y_val))), 1e-30) if len(y_val) else 1.0
     chosen = select_best_candidate(
         eval_records,
         use_physics_gates=config.use_physics_validation,
         use_complexity_selection=config.use_complexity_selection,
         use_uncertainty_ranking=config.use_uncertainty_estimation,
+        data_scale=y_data_scale,
     )
     selected_id = chosen["equation_id"] if chosen else None
     if selected_id is None:
@@ -380,11 +387,13 @@ def _run_track_b_ode(dataset: Dict[str, Any], config: COSMOSConfig) -> Discovery
             "stability_score": 1.0,
         })
 
+    ode_data_scale = max(float(np.std(true_val)), float(np.max(np.abs(true_val))), 1e-30) if true_val.size else 1.0
     chosen = select_best_candidate(
         eval_records,
         use_physics_gates=config.use_physics_validation,
         use_complexity_selection=config.use_complexity_selection,
         use_uncertainty_ranking=config.use_uncertainty_estimation,
+        data_scale=ode_data_scale,
     )
     selected_id = chosen["equation_id"] if chosen else None
     if selected_id is None:
@@ -412,13 +421,13 @@ def _run_track_c_pde(dataset: Dict[str, Any], config: COSMOSConfig) -> Discovery
     test_df = df[df["time"] > t_val_end * 0.85].copy()
     ood_df = dataset.get("ood_df")
 
-    base_thr = config.ode_threshold
-    thresholds = [base_thr * f for f in (0.5, 1.0, 2.0)]
+    thresholds = sorted({0.005, 0.01, 0.02, 0.05, 0.1, 0.2, float(config.ode_threshold)})
     candidates: List[EquationCandidate] = []
     eval_objs: List[CandidateEvaluation] = []
     eval_records: List[Dict[str, Any]] = []
     warnings_list: List[str] = []
     seen_eqs: set[str] = set()
+    pde_scales: List[float] = []
 
     for idx, thr in enumerate(thresholds):
         model = SparsePDEDiscovery(max_spatial_order=2, threshold=thr, smooth_window=5).fit(train_df)
@@ -428,6 +437,7 @@ def _run_track_c_pde(dataset: Dict[str, Any], config: COSMOSConfig) -> Discovery
         seen_eqs.add(eq_str)
 
         val_rmse = model.evaluate_residual(val_df)
+        pde_scales.append(max(model.residual_rmse_, val_rmse, 1e-12))
         te_rmse = model.evaluate_residual(test_df)
         ood_rmse = model.evaluate_residual(ood_df) if (config.use_ood_evaluation and ood_df is not None) else None
         comp = int(np.sum(np.abs(model.coef_) > 1e-9)) if model.coef_ is not None else 0
@@ -471,11 +481,13 @@ def _run_track_c_pde(dataset: Dict[str, Any], config: COSMOSConfig) -> Discovery
             }
         )
 
+    pde_data_scale = max(float(np.median(pde_scales)), 1e-12) if pde_scales else 1.0
     chosen = select_best_candidate(
         eval_records,
         use_physics_gates=config.use_physics_validation,
         use_complexity_selection=config.use_complexity_selection,
         use_uncertainty_ranking=config.use_uncertainty_estimation,
+        data_scale=pde_data_scale,
     )
     selected_id = chosen["equation_id"] if chosen else None
     if selected_id is None:

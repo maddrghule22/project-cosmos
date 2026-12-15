@@ -270,6 +270,13 @@ def _identify_pde_law(expression: str) -> Dict[str, str]:
             "du/dt = -u * du/dx + nu * d2u/dx2",
             "Nonlinear convective steepening balanced by viscous diffusion.",
         )
+    if has_uux:
+        return _law(
+            "Inviscid Burgers' / Nonlinear Advection PDE",
+            "Nonlinear Hyperbolic PDE",
+            "du/dt = -u * du/dx",
+            "Nonlinear convective transport without linear wave dispersion.",
+        )
     if has_uxx and has_u2:
         return _law(
             "Fisher-KPP Reaction-Diffusion Equation",
@@ -311,6 +318,7 @@ def identify_scientific_law(
     variables: List[str],
     target_name: str = "y",
     track: str = "algebraic",
+    use_catalog: bool = True,
 ) -> Dict[str, str]:
     """Classify a discovered expression into a named physical or mathematical law."""
     if track == "ode":
@@ -324,6 +332,7 @@ def identify_scientific_law(
     # Parse expression safely
     try:
         syms: dict[str, object] = {v: sp.Symbol(v) for v in variables}
+        syms["inv"] = lambda x: 1 / x
         syms["square"] = lambda x: x**2
         syms["cube"] = lambda x: x**3
         expr = sp.simplify(sp.sympify(expression, locals=syms))
@@ -550,7 +559,7 @@ def identify_scientific_law(
     # ------------------------------------------------------------------
     # O(1) Lookup against the 360-law Algebraic Catalog
     # ------------------------------------------------------------------
-    if not raw_evset.issubset({"x", "x1", "x2"}):
+    if use_catalog and not raw_evset.issubset({"x", "x1", "x2"}):
         index = _get_catalog_index()
         matches = index.get(frozenset(raw_evset)) or index.get(frozenset(evset))
         if matches:

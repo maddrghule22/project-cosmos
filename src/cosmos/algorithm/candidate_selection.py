@@ -11,6 +11,7 @@ def select_best_candidate(
     use_physics_gates: bool = True,
     use_complexity_selection: bool = True,
     use_uncertainty_ranking: bool = True,
+    data_scale: float = 1.0,
 ) -> Optional[Dict]:
     """Select the winning candidate using COSMOS's 3-layer selection strategy."""
     if not records:
@@ -37,7 +38,8 @@ def select_best_candidate(
         return frontier[0]
 
     best_err = min(float(r["validation_rmse"]) for r in frontier)
-    err_cap = max(best_err * 3.0, 1e-9)
+    scale = max(float(data_scale), 1e-30)
+    err_cap = max(best_err * 3.0, best_err + 1e-6 * scale)
     acceptable = [r for r in frontier if float(r["validation_rmse"]) <= err_cap]
     if acceptable:
         frontier = acceptable

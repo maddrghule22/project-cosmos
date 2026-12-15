@@ -129,7 +129,7 @@ ALGEBRAIC_LAWS: Dict[str, AlgebraicLawSpec] = {
     ),
     # --- Nanotechnology & Nanoscale Physics (L25 - L31) ---
     "L25_quantum_dot_brus": AlgebraicLawSpec(
-        "L25_quantum_dot_brus", "Quantum Dot Bandgap (Brus Equation)", "Nanotechnology", "2.0 + 1.5/R**2 - 0.5/R", ["R"], {"R": (1.0, 6.0)}, ["square"],
+        "L25_quantum_dot_brus", "Quantum Dot Bandgap (Brus Equation)", "Nanotechnology", "2.0 + 1.5/R**2 - 0.5/R", ["R"], {"R": (1.0, 6.0)}, ["inv", "square"],
         lambda d: 2.0 + 1.5 / (d["R"] ** 2) - 0.5 / d["R"],
     ),
     "L26_casimir_force": AlgebraicLawSpec(

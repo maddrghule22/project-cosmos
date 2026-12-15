@@ -88,7 +88,10 @@ with st.sidebar:
 
 def _eval_expr(expr_str: str, df_in: pd.DataFrame, cols: list[str]) -> np.ndarray:
     syms = [sp.Symbol(c) for c in cols]
-    expr = sp.sympify(expr_str, locals={c: s for c, s in zip(cols, syms)})
+    sym_locals: dict[str, object] = {c: s for c, s in zip(cols, syms)}
+    sym_locals["inv"] = lambda z: 1 / z
+    sym_locals["square"] = lambda z: z**2
+    expr = sp.sympify(expr_str, locals=sym_locals)
     fn = sp.lambdify(syms, expr, modules=["numpy"])
     with np.errstate(all="ignore"):
         out = np.asarray(fn(*[df_in[c].to_numpy(dtype=float) for c in cols]), dtype=float)

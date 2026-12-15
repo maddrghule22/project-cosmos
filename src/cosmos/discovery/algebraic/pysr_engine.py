@@ -8,6 +8,7 @@ from pysr import PySRRegressor
 
 DEFAULT_CONSTRAINTS = {
     "/": (-1, 3),
+    "inv": 3,
     "square": 5,
     "sin": 5,
     "cos": 5,

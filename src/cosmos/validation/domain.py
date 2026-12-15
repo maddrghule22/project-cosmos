@@ -12,7 +12,8 @@ def analyze_expression_domain(
 ) -> Dict[str, object]:
     """Check singularities, continuous real domain, and overlap with requested domain."""
     var = sp.Symbol(variable, real=True) if isinstance(variable, str) else variable
-    expr = sp.sympify(expression, locals={var.name: var}).subs(sp.Symbol(var.name), var)
+    sym_locals = {var.name: var, "inv": lambda z: 1 / z, "square": lambda z: z**2}
+    expr = sp.sympify(expression, locals=sym_locals).subs(sp.Symbol(var.name), var)
     try:
         singularities = sp.calculus.util.singularities(expr, var)
         continuous = sp.calculus.util.continuous_domain(expr, var, sp.S.Reals)
@@ -43,7 +44,8 @@ def check_numerical_stability(
 ) -> Dict[str, object]:
     """Evaluate expression across a grid to detect NaN, Inf, or floating-point overflow."""
     var = sp.Symbol(variable) if isinstance(variable, str) else variable
-    expr = sp.sympify(expression, locals={var.name: var})
+    sym_locals = {var.name: var, "inv": lambda z: 1 / z, "square": lambda z: z**2}
+    expr = sp.sympify(expression, locals=sym_locals)
     if parameters:
         expr = expr.subs({sp.Symbol(k): float(v) for k, v in parameters.items() if k != var.name})
     for extra_sym in list(expr.free_symbols):
