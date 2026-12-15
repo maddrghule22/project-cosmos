@@ -3,3 +3,5 @@ Name: cosmos
 Version: 0.1.0
 Summary: PROJECT COSMOS: Noise-Robust and Generalization-Aware Scientific Equation Discovery
 Requires-Python: >=3.11
+License-File: LICENSE
+Dynamic: license-file

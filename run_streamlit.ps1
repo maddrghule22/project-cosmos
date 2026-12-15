@@ -1,0 +1,2 @@
+Set-Location 'C:\Users\darsh\OneDrive\Desktop\project cosmos'
+& 'C:\Users\darsh\AppData\Local\Programs\Python\Python312\python.exe' -m streamlit run app/streamlit_app.py --server.port 8501 --server.headless true 2>&1

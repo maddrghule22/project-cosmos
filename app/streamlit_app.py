@@ -43,9 +43,9 @@ st.markdown(
 )
 
 PROFILES = {
-    "Balanced (Recommended)": {"seeds": [0, 1], "niterations": 25, "populations": 4, "population_size": 24},
-    "High-Precision Best": {"seeds": [0, 1, 2], "niterations": 45, "populations": 6, "population_size": 32},
-    "Fast Preview": {"seeds": [0], "niterations": 12, "populations": 3, "population_size": 20},
+    "Balanced (Recommended)": {"seeds": [0, 1], "niterations": 20, "populations": 4, "population_size": 24},
+    "High-Precision Best": {"seeds": [0, 1, 2], "niterations": 40, "populations": 6, "population_size": 30},
+    "Fast Preview": {"seeds": [0], "niterations": 10, "populations": 3, "population_size": 18},
 }
 
 with st.sidebar:
@@ -103,8 +103,8 @@ def _render_algebraic_results(res, work_df: pd.DataFrame, input_cols: list[str],
 
     m1, m2, m3, m4, m5 = st.columns(5)
     m1.metric("Complexity", sel_c.complexity)
-    m2.metric("Validation RMSE", f"{sel_e.validation_rmse:.5f}")
-    m3.metric("Test RMSE", f"{sel_e.test_rmse:.5f}")
+    m2.metric("Validation RMSE", f"{sel_e.validation_rmse:.4g}")
+    m3.metric("Test RMSE", f"{sel_e.test_rmse:.4g}")
     m4.metric("Stability", f"{sel_e.stability_score:.2f}")
     m5.metric("Physics", sel_e.physical_status)
 
@@ -186,8 +186,8 @@ st.caption("Discover equations. Understand systems. Validate scientific evidence
 
 tab0, tab1, tab2, tab3, tab4 = st.tabs([
     "📁 Upload CSV & Discover Law",
-    "📐 20-Law Algebraic & Physics Lab",
-    "🌀 8-System ODE Dynamical Lab",
+    f"📐 {len(ALGEBRAIC_LAWS)}-Law Algebraic & Physics Lab",
+    f"🌀 {len(ODE_LAWS)}-System ODE Dynamical Lab",
     "🛡️ Physics Validation Lab",
     "📊 Benchmarks & Figures",
 ])
@@ -209,13 +209,25 @@ with tab0:
                 st.error("Need at least 2 numeric columns.")
             else:
                 c1, c2 = st.columns(2)
-                target_col = c1.selectbox("Target Column (y)", numeric_cols, index=len(numeric_cols) - 1)
+                cont_indices = [i for i, col in enumerate(numeric_cols) if raw_df[col].nunique(dropna=True) > 2]
+                default_target_idx = cont_indices[-1] if cont_indices else (len(numeric_cols) - 1)
+                target_col = c1.selectbox("Target Column (y)", numeric_cols, index=default_target_idx)
                 avail = [c for c in numeric_cols if c != target_col]
                 input_cols = c2.multiselect("Input Columns (X)", avail, default=avail)
+                op_preset = st.radio(
+                    "Operator Preset",
+                    ["Power & Physics (Recommended)", "Waves & Exponential", "Full Symbolic"],
+                    horizontal=True,
+                )
+                preset_ops = {
+                    "Power & Physics (Recommended)": ["square", "sqrt"],
+                    "Waves & Exponential": ["square", "sin", "cos", "exp"],
+                    "Full Symbolic": ["square", "sin", "cos", "exp", "log", "sqrt"],
+                }[op_preset]
                 ops_csv = st.multiselect(
                     "Allowed Operators",
                     ["square", "sin", "cos", "exp", "log", "sqrt"],
-                    default=["square", "sin", "cos", "exp", "sqrt"],
+                    default=preset_ops,
                 )
                 if st.button("Discover Algebraic Law from CSV", type="primary"):
                     if not input_cols:
@@ -280,9 +292,14 @@ with tab0:
         st.info("Upload a `.csv` file above to discover its governing algebraic law or differential equation.")
 
 with tab1:
-    st.subheader("Test Across 20 Algebraic & Classical Physics Laws")
+    st.subheader(f"Test Across {len(ALGEBRAIC_LAWS)} Algebraic & Physics Laws")
+    categories = ["All"] + sorted({v.category for v in ALGEBRAIC_LAWS.values()})
+    sel_cat = st.selectbox("Filter by Domain / Category", categories, index=0)
+    filtered_keys = [
+        k for k, v in ALGEBRAIC_LAWS.items() if sel_cat == "All" or v.category == sel_cat
+    ]
     law_labels = {k: f"{v.law_id} — {v.name} ({v.category}): {v.equation}" for k, v in ALGEBRAIC_LAWS.items()}
-    sel_law_id = st.selectbox("Select Benchmark Law", list(ALGEBRAIC_LAWS.keys()), format_func=lambda k: law_labels[k])
+    sel_law_id = st.selectbox("Select Benchmark Law", filtered_keys, format_func=lambda k: law_labels[k])
     lc1, lc2, lc3 = st.columns(3)
     noise_l = lc1.slider("Measurement Noise", 0.0, 0.15, 0.01, 0.01, key="lib_noise")
     n_pts_l = lc2.slider("Sample Count", 150, 500, 300, 50, key="lib_n")
@@ -305,7 +322,7 @@ with tab1:
         _render_algebraic_results(res, df_law, spec.variables, "y", true_expr=spec.equation)
 
 with tab2:
-    st.subheader("Test Across 8 ODE Dynamical Systems")
+    st.subheader(f"Test Across {len(ODE_LAWS)} ODE Dynamical Systems")
     ode_labels = {k: f"{v.law_id} — {v.name}: {v.equation}" for k, v in ODE_LAWS.items()}
     sel_ode_id = st.selectbox("Select Dynamical System", list(ODE_LAWS.keys()), format_func=lambda k: ode_labels[k])
     oc1, oc2 = st.columns(2)

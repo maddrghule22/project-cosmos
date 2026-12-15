@@ -37,7 +37,7 @@ def select_best_candidate(
         return frontier[0]
 
     best_err = min(float(r["validation_rmse"]) for r in frontier)
-    err_cap = max(best_err * 3.0, best_err + 0.1)
+    err_cap = max(best_err * 3.0, 1e-9)
     acceptable = [r for r in frontier if float(r["validation_rmse"]) <= err_cap]
     if acceptable:
         frontier = acceptable

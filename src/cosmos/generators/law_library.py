@@ -111,6 +111,22 @@ ALGEBRAIC_LAWS: Dict[str, AlgebraicLawSpec] = {
         "L20_multivar_poly", "Multivariable Quadratic", "Multivariable", "x1**2 + 2*x2", ["x1", "x2"], {"x1": (-3.0, 3.0), "x2": (-3.0, 3.0)}, ["square"],
         lambda d: d["x1"]**2 + 2.0 * d["x2"],
     ),
+    "L21_hawking_temperature": AlgebraicLawSpec(
+        "L21_hawking_temperature", "Hawking Radiation Temperature (T_H ~ 1/M)", "Quantum Gravity / Black Hole", "1.2269e23/mass_kg", ["mass_kg"], {"mass_kg": (1e11, 1e13)}, ["square"],
+        lambda d: 1.226901e23 / d["mass_kg"],
+    ),
+    "L22_hawking_luminosity": AlgebraicLawSpec(
+        "L22_hawking_luminosity", "Hawking Radiation Luminosity (P ~ 1/M^2)", "Quantum Gravity / Black Hole", "3.5616e32/mass_kg**2", ["mass_kg"], {"mass_kg": (1e11, 1e13)}, ["square"],
+        lambda d: 3.561622e32 / (d["mass_kg"] ** 2),
+    ),
+    "L23_schwarzschild_radius": AlgebraicLawSpec(
+        "L23_schwarzschild_radius", "Schwarzschild Radius (r_s = 2*G*M/c^2)", "General Relativity / Black Hole", "1.4852e-27*mass_kg", ["mass_kg"], {"mass_kg": (1e27, 1e31)}, ["square"],
+        lambda d: 1.485232e-27 * d["mass_kg"],
+    ),
+    "L24_hawking_evaporation_time": AlgebraicLawSpec(
+        "L24_hawking_evaporation_time", "Black Hole Evaporation Time (t ~ M^3)", "Quantum Gravity / Black Hole", "2.6654e-24*mass_kg**3", ["mass_kg"], {"mass_kg": (1e11, 1e13)}, ["square"],
+        lambda d: 2.665437e-24 * (d["mass_kg"] ** 3),
+    ),
 }
 
 ODE_LAWS: Dict[str, ODELawSpec] = {
