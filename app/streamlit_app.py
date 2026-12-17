@@ -365,7 +365,7 @@ with tab0:
                         ode_law = identify_scientific_law(eq_joined, state_cols, track="ode")
                         st.info(f"**Identified Dynamical Law:** {ode_law['law_name']} ({ode_law['law_family']}) — {ode_law['description']}")
                         st.code("\n".join(eqs), language="text")
-        else:
+        elif mode.startswith("Partial"):
             if len(numeric_cols) < 3:
                 st.error("PDE discovery requires at least 3 numeric columns (time, spatial coordinate, state u).")
             else:
